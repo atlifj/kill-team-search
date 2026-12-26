@@ -4,48 +4,61 @@ Svaraðu á íslensku, stutt og á einföldu máli.
 ## Markmið
 Leit í reglum Warhammer Kill Team, opin öllum, á ókeypis hýsingu. Kerfið á að nýtast síðar fyrir önnur gagnasöfn.
 Aðalskjárinn er hjálpartæki í leik: tvö lið (mitt og andstæðings) alltaf opin til vinstri, leit í almennum reglum til hægri.
-Viðmót á ensku, dökkt 40K útlit sem admin getur breytt. Gögn geta síðar verið PDF, Word/texti, vefsíður og myndir/skönn.
+Viðmót á ensku, dökkt 40K útlit. Nafni og litum er breytt undir Settings, bara í eigin vafra. Gögn geta síðar verið PDF, Word/texti, vefsíður og myndir/skönn.
 
 ## Regla
 Höfundarréttur er hjá Games Workshop: aldrei birta reglutexta eða PDF á opnu síðunni eða í git. `site/index.json` geymir bara heiti, blaðsíður og fjöldatölur liðsvals (próf passar upp á það).
 
 ## Uppbygging
-- `site/` er öll síðan (hreint HTML/JS, engin byggingarskref)
-  - `js/parser.js` les PDF spjald fyrir spjald. Notað í vafra og í `tools/build-index.js`
-  - `js/roster.js` les liðsvalsspjöldin (hverjir mega vera með, hve margir) og athugar valið. Merki sem eru teiknuð en ekki texti eru í töflunni `STARS`, lesin af spjöldunum
-  - `js/game-view.js` leikjaskjárinn, `js/game-state.js` valið (geymt í localStorage)
-  - `js/games.js` vista, opna og ljúka leik
-  - `js/search-view.js` "Search all" og leitarhjálpin (leitarmerkin eru í `parseQuery` í `data.js`, | bindur fastar en bil eins og hjá Google), `js/library.js` öll gögnin, `js/ui.js` sameiginlegir hlutar, `js/data.js` leit og röðun
-  - `js/app.js` ræsir og skiptir um skjá, `js/admin.js` admin
-  - `js/store.js` reglubækur í IndexedDB (fara aldrei úr vafranum)
-  - `js/backend.js` og `js/config.js` Supabase. Tómt config = prufuhamur
-- `schema.sql` töflurnar í Supabase
-- `../KillTeam reglur` PDF-skjölin (utan við verkefnið, ekki í git)
+`site/` er öll síðan (hreint HTML/JS, engin byggingarskref). `site/js` skiptist í lög, og hvert lag má bara nota sig sjálft og lögin fyrir ofan í þessum lista:
+- `core/` hreinar reglur, snerta aldrei skjáinn eða geymsluna. `search` leit og leitarmerki, `pdf` les PDF spjald fyrir spjald, `roster` liðsval, `game` teljarar, sár og afritaskrá, `books` nöfn og flokkar bóka, `nerd` skráning, tölfræði og niðurstöður
+- `data/` geymsla í vafranum. Bækur í IndexedDB (`book-store`), leikir, skýrslur og útlit í localStorage
+- `ui/` sameiginlegir hlutar: `dom`, texti reglna, mynd af spjaldi, síðuskoðari, takkar og töflur
+- `screens/` skjáirnir: `game`, `nerd`, `games` (vista, opna, ljúka, afrit), `search`, `books`, `settings`
+- `app.js` ræsir og skiptir um skjá
+
+Önnur mappa: `../KillTeam reglur` eru PDF-skjölin (utan við verkefnið, ekki í git).
+
+### Reglur um kóðann (`test/architecture.test.js` passar upp á þær)
+- Hver skrá gerir eitt. Markmið undir 200 línum, hámark 300
+- Engin lína lengri en 120 stafir
+- Innflutningur fer bara niður lögin, engin skrá er ónotuð
+- CSS er í `site/css`, röð skránna í `index.html` skiptir máli
 
 ## Skipanir
 - `npm install` einu sinni
 - `npm start` opnar http://localhost:8123
 - `npm test` keyrir prófin
+- `npm run files` uppfærir skráalistann í `site/sw.js`. Þarf þegar skrá í `site/` bætist við, hverfur eða fær nýtt nafn. Hækkaðu líka `CACHE` þar
 - `npm run build` býr til `site/index.json` úr `../KillTeam reglur`
-- `npm run share` býr til `Kill Team Search.html`, allt appið í einu skjali til að senda (`tools/build-single.js`). Virkar án vefþjóns, prófað í Chrome og Edge
+- `npm run share` býr til `Kill Team Search.html`, allt appið í einu skjali til að senda. Virkar án vefþjóns
 
-`tools/serve.js` gefur PDF-möppuna á `/local/`, bara á þessari tölvu, og `library.js` les hana sjálfkrafa. `/local/` er ekki hluti af `site/` og fer aldrei á netið.
-Annars velur notandinn möppu (`chooseFolder` í `library.js`). Vafrinn geymir bendil á hana í IndexedDB og bara ný eða breytt skjöl eru lesin.
-Ef lestri á PDF er breytt þarf að hækka `PARSER_VERSION` í `parser.js`, þá lesa vafrar vistaðar bækur aftur.
-Ef skrá bætist við eða fær nýtt nafn í `site/` þarf að uppfæra listann í `site/sw.js`.
+`tools/serve.js` gefur PDF-möppuna á `/local/`, bara á þessari tölvu, og `data/folder.js` les hana sjálfkrafa. `/local/` er ekki hluti af `site/` og fer aldrei á netið.
+Annars velur notandinn möppu (`chooseFolder`). Vafrinn geymir bendil á hana í IndexedDB og bara ný eða breytt skjöl eru lesin.
+Ef niðurstöður PDF-lesturs breytast þarf að hækka `PARSER_VERSION` í `core/pdf/read-pdf.js`, þá lesa vafrar vistaðar bækur aftur.
+Git er bara á þessari tölvu. Ekki ýta neinu á netið nema notandinn biðji um það.
+
+## Uber nerd
+- Skráningin er `game.log` = `{ id, turn, events }` og vistast með leiknum. Gerðum atburða er lýst í `core/nerd/events.js`
+- Atburður breytir sárum, VP og CP sjálfur (`applyEvent`) og er tekinn til baka með sömu tölum
+- Skýrsla verður til í `End game` og geymist undir `reports`. Hún geymir atburðina, allar tölur eru reiknaðar úr þeim í `stats.js`
+- Umferðir (turning points) eru bara hér. Notandinn vill þær ekki á leikjaskjánum
+- Nýtt lið eða Reset hreinsar skráninguna, appið spyr fyrst
 
 ## Liðsval
 - Skref: lið, kallar, búnaður, ploys. Ekkert hámark er á ploys, valið styttir bara listann
-- Spjald kalls opnast við hlið nafnanna (`.card-window`), aldrei yfir þeim. Sjálfgefið er mynd af spjaldinu, teiknuð úr PDF-skjali notandans í tækinu (`areas` í `parser.js`). Myndirnar mega aldrei fara í `site/` eða git
+- Spjald kalls opnast við hlið nafnanna (`.card-window`), aldrei yfir þeim. Sjálfgefið er mynd af spjaldinu, teiknuð úr PDF-skjali notandans í tækinu (`areas` úr `core/pdf`). Myndirnar mega aldrei fara í `site/` eða git
 - Appið varar við en bannar aldrei neitt
-- Teljarar (`cp`, `vp`, `damage`) eru í `game-state.js`. CP byrjar í 2. Notandinn vill ekki umferðateljara. Injured er minna en helmingur sára
-- Hámark 4 búnaðarkostir, hver einu sinni, er almenn regla sem er ekki í PDF-skjölunum (þar eru bara Lite reglur). Talan er `MAX_EQUIPMENT` í `game-view.js`
+- Teljarar (`cp`, `vp`, `damage`) eru í `core/game/side.js`. CP byrjar í 2. Injured er minna en helmingur sára
+- Hámark 4 búnaðarkostir, hver einu sinni, er almenn regla sem er ekki í PDF-skjölunum (þar eru bara Lite reglur). Talan er `MAX_EQUIPMENT` í `core/game/equipment.js`
 - Exaction Squad: liðsvalsspjaldið vantar í PDF-ið, þar er valið frjálst. Hand of the Archon: spjald Archsybarite vantar
 - Takmarkanir á ákveðnum vopnum eru bara sýndar sem texti (Full selection rules)
 
+- Merki sem eru teiknuð á liðsvalsspjöldin en eru ekki texti eru í `STARS` í `core/roster/read-limits.js`
+- Raðir kallanna deila hæð skjásins (`--rows`), svo allt liðið sjáist í einu
+
 ## Staða
-- Leikjaskjárinn prófaður í vafra með öllum 50 liðum, í tölvu og símastærð
-- Prófað í vafra með öllum 55 PDF: innlestur, leit, opnun síðu, admin í prufuham, án nets
-- Supabase-kóðinn er prófaður við gerviþjón, ekki alvöru Supabase
-- Óprófað: alvöru sími, hýsing
+- Prófað í vafra með öllum 50 liðum í tölvustærð, helstu skjáir í símastærð
+- Prófað: innlestur á 55 PDF, án nets, eldri vistaðir leikir og litir, staka skjalið í Chrome og Edge
+- Óprófað: alvöru sími, hýsing, mappuleyfi vafrans
 - Eftir: Word, vefsíður, OCR

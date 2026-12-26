@@ -42,6 +42,9 @@ export function resetGameScreen() {
   renderRules();
 }
 
+// Wounds and points may have changed on the Uber nerd page.
+export const showGame = renderTeam;
+
 export function refreshGame() {
   setTerms(library.records, openRule);
   renderTeam();

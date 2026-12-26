@@ -1,0 +1,46 @@
+/* Uber nerd: writing down and reports */
+#nerd { max-width: 70rem; margin: auto; padding: 1rem; }
+#nerd h3 { margin: 1.5rem 0 .4rem; }
+.question { margin: .8rem 0; }
+#nerd h4 { margin: .8rem 0 .3rem; font-size: 1rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .35rem; }
+.choices button { border-color: var(--line); font-weight: 400; padding: .3rem .7rem; min-height: 2.6rem; }
+.choices button[aria-pressed=true] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 600;
+}
+.choices small { display: block; font-size: .8rem; line-height: 1.2; color: var(--soft); font-weight: 400; }
+.choices button[aria-pressed=true] small { color: #000; }
+.sheet { background: var(--panel); border: 1px solid var(--line); padding: .3rem 1rem 1rem; margin: 1rem 0; }
+.sheet .choices button { background: var(--bg); }
+.sheet .choices button[aria-pressed=true] { background: var(--accent); }
+.sheet .primary { margin-top: 1rem; --side: var(--accent); }
+.numbers { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.number { display: flex; align-items: center; gap: .6rem; margin: .2rem 0; }
+.sheet .pick { border: 0; --side: var(--accent); }
+.log li { padding-left: .7rem; border-left: 4px solid var(--mine); margin-top: .3rem; }
+.log li.side-theirs { border-left-color: var(--theirs); }
+.result { font-size: 1.3rem; font-weight: 600; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: .8rem; }
+.finding { background: var(--panel); border-top: 4px solid var(--line); padding: .2rem 1rem .8rem; }
+.finding.strong { border-color: #4c9a68; }
+.finding.weak { border-color: #c4553f; }
+.finding ul { margin: 0; padding-left: 1.1rem; }
+.table { overflow-x: auto; margin: .5rem 0 1rem; }
+.table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.table th, .table td {
+  text-align: left;
+  vertical-align: top;
+  padding: .4rem .8rem .4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.table thead th { color: var(--soft); font-weight: 400; font-size: .9rem; vertical-align: bottom; }
+.table tbody th { font-weight: 600; min-width: 9rem; }
+.table button { white-space: nowrap; min-height: 2.2rem; padding: .1rem .6rem; }
+#nerd details ol { margin: 0; padding-left: 1.8rem; }
+@media (max-width: 52rem) {
+  nav { gap: 0; justify-content: space-between; }
+  nav a { padding: .25rem .2rem; font-size: .9rem; }
+}

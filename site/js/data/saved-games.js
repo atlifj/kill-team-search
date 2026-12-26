@@ -16,8 +16,9 @@ const without = id => games.filter(g => g.id !== id);
 
 export function storeGame(name, asNew = false) {
   const id = !asNew && currentSaved()?.id || crypto.randomUUID();
-  const { side, mine, theirs } = structuredClone(game);
-  keepGames([{ id, name, date: new Date().toISOString(), side, mine, theirs }, ...without(id)]);
+  if (asNew && game.log.id) game.log.id = crypto.randomUUID(); // each copy gets its own report
+  const { side, mine, theirs, log } = structuredClone(game);
+  keepGames([{ id, name, date: new Date().toISOString(), side, mine, theirs, log }, ...without(id)]);
   game.savedId = id;
   saveGame();
 }

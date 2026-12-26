@@ -19,6 +19,13 @@ export const pressed = on => ({ ariaPressed: String(Boolean(on)) });
 export const where = (text, tag = "p") => el(tag, { className: "where", textContent: text });
 export const resultCount = n => `${n} ${n === 1 ? "result" : "results"}`;
 
+// Puts the focus back on the same button after the screen is drawn again.
+export function keepFocus(draw) {
+  const id = document.activeElement?.id;
+  draw();
+  if (id && id !== document.activeElement?.id) $(id)?.focus({ preventScroll: true });
+}
+
 // Runs an action when any of the elements is pressed.
 export function onPress(selector, action) {
   for (const node of document.querySelectorAll(selector)) node.onclick = () => action(node);

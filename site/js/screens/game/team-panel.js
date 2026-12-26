@@ -2,7 +2,7 @@
 import { SIDES } from "../../core/game/side.js";
 import { game, hasTeams } from "../../data/game-store.js";
 import { library } from "../../data/library.js";
-import { $, el, fill } from "../../ui/dom.js";
+import { $, el, fill, keepFocus } from "../../ui/dom.js";
 import { context } from "./context.js";
 import { play } from "./play.js";
 import { setup } from "./setup.js";
@@ -33,14 +33,13 @@ export function showPressed(row) {
   if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 8;
 }
 
-// Everything is drawn again, so the focus and the scrolling are put back where they were.
+// Everything is drawn again, so the scrolling is put back where it was.
 function keepPlace(draw) {
   const team = $("team"), card = () => team.querySelector(".card-window"), old = card();
-  const top = team.scrollTop, focus = document.activeElement?.id, cardTop = old?.scrollTop;
-  draw();
+  const top = team.scrollTop, cardTop = old?.scrollTop;
+  keepFocus(draw);
   if (card() && card().ariaLabel === old?.ariaLabel) card().scrollTop = cardTop;
   team.scrollTop = top;
-  if (focus && focus !== document.activeElement?.id) $(focus)?.focus();
 }
 
 const namesOnly = () => el("p", { className: "notice" }, "Only names and page numbers are shown. ",

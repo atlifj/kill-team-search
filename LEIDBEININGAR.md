@@ -30,6 +30,21 @@ Valið og teljararnir geymast sjálfkrafa, valið líka fyrir hvert lið.
 - "Save or open" efst vistar leikinn undir nafni og opnar eða eyðir vistuðum leikjum.
 - "End game" lýkur leiknum og hreinsar bæði liðin. Þar er hægt að vista fyrst.
 - Vistaðir leikir eru bara í þessum vafra. Þeir hverfa ef gögnum síðunnar er eytt.
+- Undir "Save or open" er "Save all to a file". Það býr til afrit af öllum leikjum og skýrslum. "Read from a file" les það aftur inn, líka í öðru tæki. Ekkert sem er fyrir í appinu eyðist við það.
+
+## Uber nerd
+Flipinn "Uber nerd" efst skráir hver gerir hvað. Appið spyr fyrst hvort þú sért viss.
+1. Veldu fyrst bæði liðin og hverjir eru að spila.
+2. Undir "Write down" velurðu umferð (Turning point) og hvað gerðist:
+   - "Attack": hver ræðst á hvern, með hvaða vopni og hve mikill skaði varð. Teningaköst eru valfrjáls.
+   - "Objective": hver náði objective eða secret mission og hve mörg stig það gaf.
+   - "Ploy": hvaða ploy var notað og hvað það kostaði.
+   - "Activation": hvaða kall var notaður, skipun hans (Engage eða Conceal) og aðgerðir.
+3. Sár, VP og CP breytast sjálf á leikjaskjánum. Ekki breyta þeim líka þar. "Remove" tekur skráningu til baka.
+4. "This game" sýnir skýrsluna hingað til. Lokaskýrslan kemur þegar þú ýtir á "End game".
+5. "Compare games" ber saman alla leiki: hvar þú ert sterkari, hvar þú ert veikari og hvaða kallar nýtast best.
+
+Skýrslan veit bara það sem er skráð. Samanburðurinn er bestur eftir þrjá leiki eða fleiri.
 
 ## Leita
 "Search all" leitar í öllum reglubókum í einu. Sömu merki virka í öllum reglu- og liðaleitum, og "How to search" kennir þau:
@@ -57,11 +72,11 @@ Valið og teljararnir geymast sjálfkrafa, valið líka fyrir hvert lið.
 Skjalið uppfærist ekki sjálft. Eftir breytingar þarf að keyra `npm run share` aftur og senda nýtt. Það þarf að heita sama nafni og vera á sama stað hjá vininum.
 
 ## Setja á netið
-1. Búðu til verkefni á supabase.com.
-2. Authentication: búðu til admin notandann (netfang og lykilorð) og slökktu á nýskráningum (sign ups).
-3. SQL Editor: settu netfangið efst í `schema.sql` og keyrðu skrána.
-4. Settu Project URL og publishable lykil í `site/js/config.js`.
-5. Cloudflare: Workers & Pages > Create > Pages > Upload assets. Hlaðu upp möppunni `site`.
-6. Opnaðu síðuna í síma og veldu "Add to Home Screen".
+1. Cloudflare: Workers & Pages > Create > Pages > Upload assets. Hlaðu upp möppunni `site`.
+2. Opnaðu síðuna í síma og veldu "Add to Home Screen".
 
-Skref 1 til 4 þarf bara ef þú vilt geta breytt síðunni sem admin á netinu. Leitin virkar án þeirra.
+## Nafn og litir
+Undir "Settings" er hægt að breyta nafni og litum appsins. Það gildir bara í þínum vafra.
+
+## Öryggisafrit af kóðanum
+Kóðinn er geymdur með git á þessari tölvu. Ekkert af því fer á netið.

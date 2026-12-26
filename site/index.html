@@ -19,12 +19,13 @@
 <link rel="stylesheet" href="css/windows.css">
 <link rel="stylesheet" href="css/counters.css">
 <link rel="stylesheet" href="css/units.css">
+<link rel="stylesheet" href="css/nerd.css">
 </head>
 <body>
 <header>
   <h1 id="siteName">Kill Team Search</h1>
   <div class="game-menu"><button id="savedGames" type="button">Save or open</button><button id="endGame" type="button">End game</button></div>
-  <nav aria-label="Main"><a href="#game">Game</a><a href="#all">Search all</a><a href="#books">My rulebooks</a><a href="#settings">Settings</a></nav>
+  <nav aria-label="Main"><a href="#game">Game</a><a href="#nerd">Uber nerd</a><a href="#all">Search all</a><a href="#books">My rulebooks</a><a href="#settings">Settings</a></nav>
 </header>
 <div class="stripe"></div>
 <p id="notice" role="status" hidden></p>
@@ -42,6 +43,10 @@
     <div id="ruleResults"></div>
   </section>
   <div class="bottom-bar" role="group" aria-label="Show"><button type="button" data-side="mine"></button><button type="button" data-side="theirs"></button><button type="button" data-show="rules"><small>Look up</small><span>Rules</span></button></div>
+</main>
+<main id="nerd" hidden>
+  <h2>Uber nerd</h2>
+  <div id="nerdContent" hidden></div>
 </main>
 <main id="all" hidden>
   <form id="search" role="search">
@@ -92,6 +97,12 @@
   <p id="gameStatus" role="status"></p>
   <h3>Saved games</h3>
   <ul id="gameList" class="list"></ul>
+  <h3>Backup</h3>
+  <p class="where">Saved games and reports are only in this browser. Keep a copy in a file, or move them to another device.</p>
+  <div class="row">
+    <button id="saveFile" type="button">Save all to a file</button>
+    <label class="button">Read from a file<input id="readFile" type="file" accept=".json,application/json"></label>
+  </div>
 </dialog>
 <dialog id="endDialog" class="window" aria-labelledby="endTitle">
   <form id="endForm">
@@ -99,9 +110,15 @@
     <p id="endScore"></p>
     <p>Both teams are cleared so you can set up new ones. Your last choices for each team are remembered.</p>
     <label id="endNameLabel">Name of this game<input id="endName" maxlength="80"></label>
+    <p id="endReport">You get a report from what you wrote down in Uber nerd.</p>
     <p id="endStatus" role="status"></p>
     <div class="row"><button id="saveAndEnd">Save and end</button><button id="justEnd" type="button">End without saving</button><button type="button" class="plain" data-close>Keep playing</button></div>
   </form>
+</dialog>
+<dialog id="nerdDialog" class="window" aria-labelledby="nerdTitle">
+  <h2 id="nerdTitle">Are you sure? Are you an uber nerd?</h2>
+  <p>Here you write down who hurts whom, who reaches which objective and how every operative is used. When the game ends you get a report, and you can compare your games.</p>
+  <div class="row"><button id="nerdYes" type="button">Yes, I am an uber nerd</button><button type="button" class="plain" data-close>No, take me back</button></div>
 </dialog>
 <dialog id="searchHelp" class="window" aria-labelledby="helpTitle">
   <div class="group-head"><h2 id="helpTitle">How to search</h2><button type="button" class="plain" data-close>Close</button></div>

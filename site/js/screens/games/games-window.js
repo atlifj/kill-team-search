@@ -3,6 +3,7 @@ import { hasTeams } from "../../data/game-store.js";
 import { currentSaved, deleteGame, isSaved, loadGame, savedGames } from "../../data/saved-games.js";
 import { $, button, el, fill, plainButton, where } from "../../ui/dom.js";
 import { resetGameScreen } from "../game/game-screen.js";
+import { forgetNerd } from "../nerd/nerd-screen.js";
 import { dayText, hasScore, suggestedName, teamName, trySave } from "./game-names.js";
 
 const say = text => { $("gameStatus").textContent = text; };
@@ -11,6 +12,7 @@ function open(g) {
   const unsaved = hasTeams() && !isSaved();
   if (unsaved && !confirm("The game you have open is not saved. Open the other one anyway?")) return;
   loadGame(g.id);
+  forgetNerd();
   $("gamesDialog").close();
   resetGameScreen();
 }

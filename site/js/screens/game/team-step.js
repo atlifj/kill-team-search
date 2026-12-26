@@ -1,8 +1,10 @@
 // Step 1: which team.
 import { isTeam } from "../../core/books/book-info.js";
+import { otherSide } from "../../core/game/side.js";
 import { fold } from "../../core/search/query.js";
-import { chooseTeam, game, otherSide } from "../../data/game-store.js";
+import { chooseTeam, game } from "../../data/game-store.js";
 import { library } from "../../data/library.js";
+import { hasLog } from "../../data/nerd-log.js";
 import { el, pressed } from "../../ui/dom.js";
 import { goTo, view } from "./view.js";
 
@@ -11,9 +13,13 @@ const TAKEN = { mine: "Opponent's team", theirs: "Your team" };
 
 const teams = () => [...library.docs.values()].filter(isTeam).sort((a, b) => a.name.localeCompare(b.name));
 
+const CLEARS_LOG = "Another team clears the Uber nerd log of this game. Change the team?";
+
 function choose(side, id) {
+  const isNew = id !== game[side].doc;
+  if (isNew && hasLog() && !confirm(CLEARS_LOG)) return;
   view.teamFilter = "";
-  if (id !== game[side].doc) chooseTeam(side, id);
+  if (isNew) chooseTeam(side, id);
   goTo(game[side], "operatives");
 }
 
