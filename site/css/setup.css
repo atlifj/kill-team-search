@@ -1,0 +1,81 @@
+/* Choosing a team */
+.steps { display: flex; list-style: none; padding: 0; margin: .8rem 0 1rem; gap: .3rem; }
+.steps li { flex: 1; }
+.steps button {
+  width: 100%;
+  padding: .3rem;
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  background: none;
+  font-weight: 400;
+}
+.steps button[aria-current] { border-color: var(--side); font-weight: 600; }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: .4rem;
+  margin-top: .7rem;
+}
+.team-grid button { text-align: left; border-color: var(--line); }
+.team-grid button[aria-pressed=true] { border-color: var(--side); }
+.group { margin: 1.2rem 0; }
+.counter {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: .1rem .6rem;
+  border: 1px solid var(--line);
+}
+.counter.full { background: #2f6b45; border-color: #2f6b45; color: #fff; }
+.counter.over { background: #a33a2c; border-color: #a33a2c; color: #fff; }
+.pick {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0;
+  padding: .3rem .2rem;
+  min-height: 2.9rem;
+  border-top: 1px solid var(--line);
+}
+label.pick { cursor: pointer; }
+.pick > span { flex: 1; }
+.pick.on > span, .pick:has(input:checked) > span { font-weight: 600; }
+.pick input {
+  width: 1.4rem;
+  height: 1.4rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--side);
+  flex: none;
+}
+.stepper { display: flex; align-items: center; gap: .3rem; }
+.stepper button { width: 2.75rem; padding: 0; font-size: 1.3rem; border-color: var(--line); }
+.stepper output { width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; }
+.always { margin: .3rem 0; padding-left: 1.2rem; }
+.rule.small { border: 0; }
+.rule.small > summary { min-height: 2.2rem; padding: .2rem; }
+.rule.small .name { font-weight: 400; }
+.equipment {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.equipment .pick { border: 0; }
+.equipment .body { grid-column: 1 / -1; padding: 0 .2rem .8rem 2.4rem; }
+.sum { margin: 0 0 .4rem; color: var(--soft); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips button { font-weight: 400; border-color: var(--line); padding: .3rem .7rem; }
+.chips button[aria-pressed=true] { border-color: var(--side); }
+.chips button[aria-pressed=false] { opacity: .6; text-decoration: line-through; }
+.setup-bar {
+  position: sticky;
+  bottom: -2rem;
+  margin: 1rem -1rem 0;
+  padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.primary { width: 100%; background: var(--side); border-color: var(--side); color: #000; }
+.primary:hover { background: color-mix(in srgb, var(--side) 85%, #fff); }
+.warning { margin: 0 0 .5rem; color: #f0a090; font-weight: 600; }

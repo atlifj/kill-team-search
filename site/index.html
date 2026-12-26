@@ -7,13 +7,24 @@
 <meta name="description" content="Find rules, operatives and ploys for Kill Team, with page numbers.">
 <title>Kill Team Search</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/results.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/rules.css">
+<link rel="stylesheet" href="css/card.css">
+<link rel="stylesheet" href="css/setup.css">
+<link rel="stylesheet" href="css/small-screen.css">
+<link rel="stylesheet" href="css/windows.css">
+<link rel="stylesheet" href="css/counters.css">
+<link rel="stylesheet" href="css/units.css">
 </head>
 <body>
 <header>
   <h1 id="siteName">Kill Team Search</h1>
   <div class="game-menu"><button id="savedGames" type="button">Save or open</button><button id="endGame" type="button">End game</button></div>
-  <nav aria-label="Main"><a href="#game">Game</a><a href="#all">Search all</a><a href="#books">My rulebooks</a><a href="#admin">Admin</a></nav>
+  <nav aria-label="Main"><a href="#game">Game</a><a href="#all">Search all</a><a href="#books">My rulebooks</a><a href="#settings">Settings</a></nav>
 </header>
 <div class="stripe"></div>
 <p id="notice" role="status" hidden></p>
@@ -58,25 +69,19 @@
   <h3 id="bookCount"></h3>
   <ul id="bookList" class="list"></ul>
 </main>
-<main id="admin" hidden>
-  <p id="adminStatus" role="status"></p>
-  <form id="signInForm" hidden>
-    <h2>Sign in</h2>
-    <label>Email<input name="email" type="email" autocomplete="username" required></label>
-    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-    <button>Sign in</button>
+<main id="settings" hidden>
+  <h2>Settings</h2>
+  <form id="lookForm">
+    <h3>Name and colours</h3>
+    <p class="where">These apply in this browser only.</p>
+    <label>Name of the app<input name="name" required></label>
+    <div class="row colors">
+      <label>Background<input name="bg" type="color"></label><label>Panels<input name="panel" type="color"></label>
+      <label>Text<input name="text" type="color"></label><label>Accent<input name="accent" type="color"></label>
+    </div>
+    <button>Save</button> <button id="lookReset" type="button" class="plain">Use default</button>
   </form>
-  <div id="adminTools" hidden>
-    <form id="themeForm">
-      <h2>Look</h2>
-      <label>Site name<input name="name" required></label>
-      <div class="row colors">
-        <label>Background<input name="bg" type="color"></label><label>Panels<input name="panel" type="color"></label>
-        <label>Text<input name="text" type="color"></label><label>Accent<input name="accent" type="color"></label>
-      </div>
-      <button>Save look</button> <button id="themeReset" type="button" class="plain">Use default</button>
-    </form>
-  </div>
+  <p id="settingsStatus" role="status"></p>
 </main>
 <dialog id="gamesDialog" class="window" aria-labelledby="gamesTitle">
   <div class="group-head"><h2 id="gamesTitle">Games</h2><button type="button" class="plain" data-close>Close</button></div>

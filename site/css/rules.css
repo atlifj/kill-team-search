@@ -1,0 +1,53 @@
+/* Rules that fold out */
+.rule { border-top: 1px solid var(--line); }
+.rule > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .1rem .8rem;
+  padding: .55rem .2rem;
+  min-height: 2.75rem;
+  list-style: none;
+}
+.rule > summary::-webkit-details-marker { display: none; }
+.rule > summary::after {
+  content: "+";
+  order: 1;
+  color: var(--side, var(--accent));
+  font-weight: 600;
+  width: 1ch;
+}
+.rule[open] > summary::after { content: "−"; }
+.rule > summary:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.rule .name { font-weight: 600; flex: 1; min-width: 9rem; }
+.rule .name small, .pick small, .always small, .team-grid small {
+  display: block;
+  font-weight: 400;
+  color: var(--soft);
+}
+.rule .note { color: var(--soft); font-size: .9rem; text-align: right; }
+.rule .body { padding: 0 .2rem .8rem; }
+.operative {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  margin: .4rem 0;
+  padding: .45rem .8rem;
+  min-height: 2.9rem;
+  text-align: left;
+  background: var(--panel);
+  border: 0;
+  border-left: 4px solid var(--side);
+  border-radius: 0;
+}
+.operative .name { flex: 1; font-weight: 600; }
+.operative .name small, .card-head small {
+  display: block;
+  font: 400 .9rem "Source Sans 3", sans-serif;
+  color: var(--soft);
+}
+.operative[aria-expanded=true] { background: var(--side); color: #000; }
+.operative[aria-expanded=true] small { color: #000; }

@@ -1,15 +1,130 @@
 // Newest version when online, saved copy when offline.
-const CACHE = "search-v9";
-const FILES = ["./", "style.css", "index.json", "manifest.json", "icon.svg", "vendor/pdf.min.mjs", "vendor/pdf.worker.min.mjs",
-  ...["app", "admin", "backend", "config", "data", "game-state", "game-view", "games", "library", "parser", "pdf", "roster", "search-view", "store", "ui"].map(f => `js/${f}.js`),
-  ...["saira-condensed-latin-700", "source-sans-3-latin-400", "source-sans-3-latin-600"].map(f => `fonts/${f}-normal.woff2`)];
-self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("search-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin || new URL(e.request.url).pathname.startsWith("/local/")) return;
-  e.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    try { const fresh = await fetch(e.request); if (fresh.ok) e.waitUntil(cache.put(e.request, fresh.clone())); return fresh; }
-    catch (error) { const saved = await cache.match(e.request, { ignoreSearch: true }); if (saved) return saved; throw error; }
-  })());
+const CACHE = "search-v10";
+// Made by "npm run files".
+const FILES = [
+  "./",
+  "/icon.svg",
+  "/index.html",
+  "/index.json",
+  "/manifest.json",
+  "/sw.js",
+  "css/base.css",
+  "css/card.css",
+  "css/counters.css",
+  "css/forms.css",
+  "css/frame.css",
+  "css/game.css",
+  "css/results.css",
+  "css/rules.css",
+  "css/setup.css",
+  "css/small-screen.css",
+  "css/units.css",
+  "css/windows.css",
+  "fonts/saira-condensed-latin-700-normal.woff2",
+  "fonts/source-sans-3-latin-400-normal.woff2",
+  "fonts/source-sans-3-latin-600-normal.woff2",
+  "js/app.js",
+  "js/core/books/book-id.js",
+  "js/core/books/book-info.js",
+  "js/core/books/categories.js",
+  "js/core/books/new-files.js",
+  "js/core/books/reference.js",
+  "js/core/game/equipment.js",
+  "js/core/game/operative-text.js",
+  "js/core/game/side.js",
+  "js/core/pdf/cards.js",
+  "js/core/pdf/lines.js",
+  "js/core/pdf/operatives.js",
+  "js/core/pdf/read-page.js",
+  "js/core/pdf/read-pdf.js",
+  "js/core/pdf/sections.js",
+  "js/core/pdf/weapons.js",
+  "js/core/roster/check-roster.js",
+  "js/core/roster/chosen.js",
+  "js/core/roster/names.js",
+  "js/core/roster/read-limits.js",
+  "js/core/roster/read-roster.js",
+  "js/core/roster/selection-items.js",
+  "js/core/search/excerpt.js",
+  "js/core/search/query.js",
+  "js/core/search/search.js",
+  "js/data/book-store.js",
+  "js/data/folder.js",
+  "js/data/game-store.js",
+  "js/data/import-books.js",
+  "js/data/library.js",
+  "js/data/local.js",
+  "js/data/pdf.js",
+  "js/data/saved-games.js",
+  "js/data/settings.js",
+  "js/data/start.js",
+  "js/screens/books/book-list.js",
+  "js/screens/books/books-screen.js",
+  "js/screens/game/card-window.js",
+  "js/screens/game/context.js",
+  "js/screens/game/game-screen.js",
+  "js/screens/game/operative-step.js",
+  "js/screens/game/option-row.js",
+  "js/screens/game/option-steps.js",
+  "js/screens/game/play.js",
+  "js/screens/game/rule-scopes.js",
+  "js/screens/game/rules-panel.js",
+  "js/screens/game/score-bar.js",
+  "js/screens/game/setup.js",
+  "js/screens/game/team-panel.js",
+  "js/screens/game/team-search.js",
+  "js/screens/game/team-step.js",
+  "js/screens/game/team-tabs.js",
+  "js/screens/game/units.js",
+  "js/screens/game/view.js",
+  "js/screens/game/weapon-choice.js",
+  "js/screens/games/end-window.js",
+  "js/screens/games/game-names.js",
+  "js/screens/games/games-window.js",
+  "js/screens/search/result-card.js",
+  "js/screens/search/search-screen.js",
+  "js/screens/settings/settings-screen.js",
+  "js/ui/card-picture.js",
+  "js/ui/dialogs.js",
+  "js/ui/dom.js",
+  "js/ui/fold-out.js",
+  "js/ui/look.js",
+  "js/ui/page-viewer.js",
+  "js/ui/record.js",
+  "js/ui/rule-text.js",
+  "js/ui/stepper.js",
+  "js/ui/terms.js",
+  "vendor/pdf.min.mjs",
+  "vendor/pdf.worker.min.mjs",
+];
+
+const isOld = key => key.startsWith("search-") && key !== CACHE;
+
+async function install() {
+  await (await caches.open(CACHE)).addAll(FILES);
+  await self.skipWaiting();
+}
+async function activate() {
+  await Promise.all((await caches.keys()).filter(isOld).map(key => caches.delete(key)));
+  await self.clients.claim();
+}
+async function answer(event) {
+  const cache = await caches.open(CACHE);
+  try {
+    const fresh = await fetch(event.request);
+    if (fresh.ok) event.waitUntil(cache.put(event.request, fresh.clone()));
+    return fresh;
+  } catch (error) {
+    const saved = await cache.match(event.request, { ignoreSearch: true });
+    if (saved) return saved;
+    throw error;
+  }
+}
+
+self.addEventListener("install", event => event.waitUntil(install()));
+self.addEventListener("activate", event => event.waitUntil(activate()));
+self.addEventListener("fetch", event => {
+  const { origin, pathname } = new URL(event.request.url);
+  if (event.request.method !== "GET" || origin !== location.origin || pathname.startsWith("/local/")) return;
+  event.respondWith(answer(event));
 });

@@ -1,0 +1,46 @@
+/* The whole team at once */
+.team-title .plain { white-space: nowrap; }
+.team-tools { display: flex; align-items: center; gap: .3rem 1rem; }
+.team-tools input { flex: 1; min-width: 8rem; min-height: 2.4rem; padding: .3rem .7rem; }
+.team-tools .score { flex-wrap: nowrap; flex: none; margin: .3rem 0; }
+.units {
+  --row: clamp(1.8rem, calc((var(--team-h, 60rem) - var(--head-h, 20rem) - 1.3rem) / var(--rows) - .16rem), 2.9rem);
+  display: grid;
+  gap: .16rem;
+  margin-top: .3rem;
+}
+.units .unit { margin: 0; min-height: var(--row); }
+.units .operative { min-height: var(--row); padding: .1rem .7rem; line-height: 1.2; }
+.units .stats { gap: .8rem; }
+.units .stats div { display: flex; align-items: baseline; gap: .25rem; }
+.units .stats dd { min-width: 1.4rem; text-align: left; }
+.units .wounds { display: flex; align-items: center; gap: .4rem; padding: 0 .2rem 0 0; }
+.units .wounds small { min-width: 2.8rem; text-align: right; }
+.units .stepper button {
+  min-width: 2.3rem;
+  min-height: calc(var(--row) - .3rem);
+  height: calc(var(--row) - .3rem);
+}
+.units .stepper b { min-width: 3.2rem; }
+.team-body > .notice, .names > .notice { margin: .3rem 0; padding: .1rem .7rem; }
+.notice .plain { min-height: 1.8rem; padding: 0 .3rem; }
+.with-card .units .operative {
+  flex-direction: row;
+  align-items: center;
+  gap: .4rem;
+  font-size: .92rem;
+  line-height: 1.1;
+  padding: .1rem .5rem;
+}
+@media (max-width: 52rem) {
+  .team-tools { flex-wrap: wrap; }
+  .team-tools .score { flex: 1 1 100%; }
+  .team-tools input { flex: 1 1 100%; }
+  .units { --row: 2.7rem; }
+  .units .operative { gap: 0; padding: .15rem .6rem; }
+  .units .operative .stats { gap: .7rem; font-size: .8rem; }
+  .units .operative .stats dt { font-size: .7rem; }
+  .units .operative .stats dd { min-width: 0; }
+  .units .wounds small { display: none; }
+  .units .wounds.injured small, .units .wounds.out small { display: block; min-width: 0; }
+}

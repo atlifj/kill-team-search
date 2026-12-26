@@ -1,0 +1,24 @@
+/* Games and search help */
+.game-menu { display: flex; gap: .4rem; margin-left: auto; }
+.game-menu button { padding: .2rem .7rem; min-height: 2.3rem; }
+body:not([data-view=game]) .game-menu { display: none; }
+.window { width: min(94vw, 38rem); padding: 1rem 1.2rem; }
+.window .list { margin-top: .3rem; }
+.list small { display: block; }
+.list form { width: 100%; padding: .4rem 0; }
+.list .row { flex: none; }
+.help dt { font-weight: 600; margin-top: .9rem; }
+.help dd { margin: .2rem 0 0; }
+.help dd button {
+  margin: 0 .4rem .2rem 0;
+  min-height: 2.3rem;
+  padding: .2rem .7rem;
+  font-weight: 400;
+}
+.help dd p { margin: .2rem 0; }
+.window form h2 { margin-top: 0; }
+@media (max-width: 52rem) {
+  header h1 { white-space: nowrap; }
+  .game-menu button { font-size: .85rem; padding: .1rem .5rem; }
+  header { column-gap: .5rem; }
+}

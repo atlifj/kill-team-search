@@ -1,0 +1,45 @@
+/* Frame */
+:root { --mine: var(--accent); --theirs: #7fb2d0; }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem 1.5rem;
+  padding: .5rem 1rem;
+}
+nav { display: flex; gap: .2rem; overflow-x: auto; }
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: .4rem .7rem;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+nav a[aria-current] { border-color: var(--accent); font-weight: 600; }
+#all, #books, #settings, footer { max-width: 46rem; margin: auto; padding: 1rem; }
+#notice { margin: 0; padding: .4rem 1rem; background: var(--panel); }
+.where, footer { color: var(--soft); }
+.count { font-weight: 600; }
+.notice { background: var(--panel); border: 1px solid var(--line); padding: .6rem .8rem; }
+.tabs {
+  display: flex;
+  gap: .4rem;
+  overflow-x: auto;
+  padding: 4px 4px .6rem;
+  scrollbar-width: thin;
+}
+.tabs button {
+  flex: none;
+  border-color: var(--line);
+  font-weight: 400;
+  padding: .3rem .7rem;
+  min-height: 2.5rem;
+}
+.tabs button[aria-pressed=true] {
+  background: var(--side, var(--accent));
+  border-color: var(--side, var(--accent));
+  color: #000;
+  font-weight: 600;
+}
+.tabs span { opacity: .75; font-variant-numeric: tabular-nums; }

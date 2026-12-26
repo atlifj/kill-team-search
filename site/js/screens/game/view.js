@@ -1,0 +1,21 @@
+// What the game screen shows right now. Not saved.
+import { game, saveGame } from "../../data/game-store.js";
+import { forgetFoldOuts } from "../../ui/fold-out.js";
+import { $ } from "../../ui/dom.js";
+
+// openCard: the operative whose card is shown. pinned: the rule shown at the top of the right side.
+const fresh = () => ({ teamFilter: "", teamQuery: "", openCard: { mine: null, theirs: null }, pinned: null });
+export const view = fresh();
+export function forgetView() {
+  Object.assign(view, fresh());
+  forgetFoldOuts();
+}
+
+let draw = () => {};
+export const onRedraw = action => { draw = action; };
+export const redraw = () => draw();
+export function save() { saveGame(); redraw(); }
+
+const toTop = () => { $("team").scrollTop = 0; };
+export function goTo(data, step) { data.step = step; save(); toTop(); }
+export function switchSide(side) { game.side = side; save(); toTop(); }
