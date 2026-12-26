@@ -37,12 +37,23 @@ Flipinn "Uber nerd" efst skráir hver gerir hvað. Appið spyr fyrst hvort þú 
 1. Veldu fyrst bæði liðin og hverjir eru að spila.
 2. Undir "Write down" velurðu umferð (Turning point) og hvað gerðist:
    - "Attack": hver ræðst á hvern, með hvaða vopni og hve mikill skaði varð. Teningaköst eru valfrjáls.
-   - "Objective": hver náði objective eða secret mission og hve mörg stig það gaf.
+   - "Points": hvað gaf stig og hve mörg. Veldu eitt af þessu:
+     - "Objective captured": hver náði hvaða objective.
+     - "Crit op": stig fyrir objectives sem allt liðið fær, til dæmis í lok umferðar.
+     - "Tac op": secret mission liðsins.
+     - "Kill op": appið telur fallna andstæðinga og stingur upp á stigunum.
+     - "Primary op": í lok leiks. Appið reiknar helminginn af stigunum í op-inu sem þú valdir.
+     - Mest er hægt að fá 6 stig fyrir crit, tac og kill op, og 3 fyrir primary op. Appið lætur vita ef farið er yfir.
    - "Ploy": hvaða ploy var notað og hvað það kostaði.
    - "Activation": hvaða kall var notaður, skipun hans (Engage eða Conceal) og aðgerðir.
 3. Sár, VP og CP breytast sjálf á leikjaskjánum. Ekki breyta þeim líka þar. "Remove" tekur skráningu til baka.
 4. "This game" sýnir skýrsluna hingað til. Lokaskýrslan kemur þegar þú ýtir á "End game".
-5. "Compare games" ber saman alla leiki: hvar þú ert sterkari, hvar þú ert veikari og hvaða kallar nýtast best.
+5. "Compare games" ber saman alla leiki. Þar eru:
+   - kökurit yfir úrslit og hvaðan stigin koma, og línurit yfir leikina og umferðirnar
+   - árangur gegn hverju liði, hvað vinnur leikina þína og hvort þú sért að bæta þig
+   - hvaða op, objectives og kallar nýtast best
+
+   Efst er hægt að velja bara leiki gegn einu liði. Bentu á línurit til að lesa tölurnar.
 
 Skýrslan veit bara það sem er skráð. Samanburðurinn er bestur eftir þrjá leiki eða fleiri.
 

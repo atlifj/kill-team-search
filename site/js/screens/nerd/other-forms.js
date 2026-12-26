@@ -1,31 +1,12 @@
-// "Objective", "Ploy" and "Activation".
+// "Ploy" and "Activation".
 import { PLOYS } from "../../core/books/categories.js";
 import { otherSide } from "../../core/game/side.js";
-import { ACTIONS, ORDERS, WHAT } from "../../core/nerd/events.js";
+import { ACTIONS, ORDERS } from "../../core/nerd/events.js";
 import { choices, optionsOf } from "../../ui/choices.js";
-import { el, where } from "../../ui/dom.js";
+import { where } from "../../ui/dom.js";
 import { ofTeam } from "../game/context.js";
 import { change, commandPoints, draft, store } from "./draft.js";
 import { number, numbers, saveButton, unitChoice } from "./form-parts.js";
-
-const MOST_VP = 6;
-
-export function objectiveForm(own) {
-  const save = () => store({ by: draft.by, what: draft.what, label: draft.label.trim(), vp: draft.vp });
-  return [
-    choices({
-      id: "what", label: "What was scored?", value: draft.what, options: optionsOf(WHAT),
-      change: what => change({ what }),
-    }),
-    unitChoice("by", "Who did it?", own.units),
-    el("label", {}, "Name (optional)", el("input", {
-      id: "label", maxLength: 60, value: draft.label, placeholder: "For example: middle objective",
-      oninput: e => { draft.label = e.target.value; },
-    })),
-    numbers(number("vp", "Victory points", MOST_VP)),
-    saveButton("Save objective", save, Boolean(draft.by)),
-  ];
-}
 
 // The chosen ploys come alone, or all of them when none were chosen.
 export function ployForm(own) {

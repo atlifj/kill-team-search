@@ -8,12 +8,13 @@ import { choices } from "../../ui/choices.js";
 import { button, el, plainButton, where } from "../../ui/dom.js";
 import { attackForm } from "./attack-form.js";
 import { change, draft, restart } from "./draft.js";
-import { activationForm, objectiveForm, ployForm } from "./other-forms.js";
+import { activationForm, ployForm } from "./other-forms.js";
+import { pointsForm } from "./points-form.js";
 import { currentNames, team } from "./units.js";
 
 const KINDS = {
   attack: { text: "Attack", form: attackForm },
-  objective: { text: "Objective", form: objectiveForm },
+  objective: { text: "Points", form: pointsForm },
   ploy: { text: "Ploy", form: ployForm },
   activation: { text: "Activation", form: activationForm },
 };

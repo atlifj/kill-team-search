@@ -42,6 +42,9 @@ Git er bara á þessari tölvu. Ekki ýta neinu á netið nema notandinn biðji 
 - Skráningin er `game.log` = `{ id, turn, events }` og vistast með leiknum. Gerðum atburða er lýst í `core/nerd/events.js`
 - Atburður breytir sárum, VP og CP sjálfur (`applyEvent`) og er tekinn til baka með sömu tölum
 - Skýrsla verður til í `End game` og geymist undir `reports`. Hún geymir atburðina, allar tölur eru reiknaðar úr þeim í `stats.js`
+- Stig: `core/nerd/scoring.js` hefur nöfn, hámörk og kill op töfluna úr Approved Ops 2026 (flett upp á wahapedia.ru, spjöldin eru ekki í PDF-skjölunum). Uppfæra þarf skrána þegar nýr pakki kemur. Bara nöfn og tölur, aldrei reglutexta
+- `what` í stigaatburði: `capture` og `objective` telja í crit op, `secret` er tac op (eldri skráningar nota sömu lykla), `kill`, `primary`
+- Samantekt margra leikja er í `core/nerd/trends.js`, myndrit í `ui/line-chart.js` og `ui/pie-chart.js`. Litir op-anna eru fastir í `css/charts.css` og valdir fyrir litblinda
 - Umferðir (turning points) eru bara hér. Notandinn vill þær ekki á leikjaskjánum
 - Nýtt lið eða Reset hreinsar skráninguna, appið spyr fyrst
 

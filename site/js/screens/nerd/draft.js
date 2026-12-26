@@ -5,7 +5,7 @@ import { addEvent } from "../../data/nerd-log.js";
 const empty = () => ({
   by: "", target: "", how: "shoot", weapon: "", damage: 0, back: 0, out: false,
   dice: false, hits: 0, crits: 0, saved: 0,
-  what: "objective", label: "", vp: 1, ploy: "", cp: 1, order: "engage", actions: [],
+  what: "capture", label: "", vp: 1, ploy: "", cp: 1, order: "engage", actions: [],
 });
 export const draft = { type: "attack", side: "mine", ...empty() };
 

@@ -1,0 +1,51 @@
+/* Line charts and pie charts. The colours of the ops can be told apart by colour blind players too. */
+:root {
+  --crit: #338ced;
+  --tac: #e76624;
+  --kill: #00a888;
+  --primary: #9887ef;
+}
+.color-mine { --color: var(--mine); }
+.color-theirs { --color: var(--theirs); }
+.color-crit { --color: var(--crit); }
+.color-tac { --color: var(--tac); }
+.color-kill { --color: var(--kill); }
+.color-primary { --color: var(--primary); }
+.color-other, .color-draw { --color: color-mix(in srgb, var(--text) 45%, var(--panel)); }
+.color-won { --color: #4c9a68; }
+.color-lost { --color: #c4553f; }
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: .8rem;
+  margin: .8rem 0;
+}
+.chart { background: var(--panel); margin: 0 0 .8rem; padding: .7rem 1rem 1rem; min-width: 0; }
+.charts .chart { margin: 0; }
+.chart figcaption { font-weight: 600; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart svg:focus-visible { outline: 2px solid var(--accent); }
+.chart text { fill: var(--soft); font-size: 13px; }
+.chart .grid { stroke: color-mix(in srgb, var(--text) 14%, var(--panel)); }
+.chart .cross { stroke: var(--soft); }
+.chart .data { fill: none; stroke: var(--color); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--color); stroke: var(--panel); stroke-width: 2; }
+.chart [tabindex] { touch-action: pan-y; cursor: crosshair; }
+.legend { list-style: none; margin: 0; padding: 0; }
+.legend.row { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.legend li { display: flex; align-items: center; gap: .5rem; padding: .15rem 0; }
+.legend span { flex: 1; }
+.legend small { color: var(--soft); min-width: 2.6rem; text-align: right; }
+.key { display: inline-block; flex: none; width: .8rem; height: .8rem; background: var(--color); }
+.key.line { width: 1.1rem; height: 3px; vertical-align: middle; margin-right: .2rem; }
+.readout { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: .2rem 0 .5rem; color: var(--soft); }
+.readout b { color: var(--text); }
+.pie-body { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; }
+.pie-body svg { width: 8.5rem; flex: none; }
+.pie-body .legend { flex: 1; min-width: 10rem; }
+.slice { fill: none; stroke: var(--color); stroke-width: 17; }
+.slice:hover { stroke-width: 20; }
+.chart .total { fill: var(--text); font-size: 24px; font-weight: 600; text-anchor: middle; }
+.chart .unit { font-size: 10px; text-anchor: middle; }
+.better { color: #6fc08c; }
+.worse { color: #ea8a76; }

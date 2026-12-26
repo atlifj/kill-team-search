@@ -8,9 +8,11 @@ const isOut = unit => unit.wounds?.state === "out";
 const woundNote = ({ wounds }) => wounds && (isOut({ wounds }) ? "Out" : `${wounds.left}/${wounds.max}`);
 
 // field: "by" or "target". Operatives that are out cannot be chosen.
-export const unitChoice = (field, label, units, more = {}) => choices({
+// none: the text of a button for nobody in particular.
+export const unitChoice = (field, label, units, more = {}, none = "") => choices({
   id: field, label, value: draft[field], change: id => change({ [field]: id, ...more }),
-  options: units.map(u => ({ value: u.id, text: u.name, note: woundNote(u), disabled: isOut(u) })),
+  options: [...(none ? [{ value: "", text: none }] : []),
+    ...units.map(u => ({ value: u.id, text: u.name, note: woundNote(u), disabled: isOut(u) }))],
 });
 
 export const number = (field, label, max) => el("label", { className: "number" }, label, stepper({

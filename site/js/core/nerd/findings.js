@@ -1,6 +1,7 @@
 // Strong and weak sides, compared with the opponents. Works for one game or many.
 import { TURNS } from "./events.js";
 import { didSomething, operativeTable, worth } from "./operatives.js";
+import { OPS } from "./scoring.js";
 import { perAttack, round } from "./stats.js";
 
 const sum = (stats, side, key) => stats.reduce((n, game) => n + game[side].total[key], 0);
@@ -16,8 +17,7 @@ function areasOf(stats) {
     attacks("shots") && { name: "Shooting", unit: "damage per attack", ...average("shotDamage", "shots") },
     attacks("fights") && { name: "Fighting", unit: "damage per attack", ...average("fightDamage", "fights") },
     { name: "Taking out operatives", unit: "per game", ...perGame("kills") },
-    { name: "Objectives", unit: "VP per game", ...perGame("objectiveVp") },
-    { name: "Secret missions", unit: "VP per game", ...perGame("secretVp") },
+    ...Object.values(OPS).map(({ name, key }) => ({ name, unit: "VP per game", ...perGame(key) })),
     ...TURNS.map(turn => ({
       name: `Turning point ${turn}`, unit: "damage per game",
       ...both(side => sumTurn(stats, side, turn, "damage") / games),

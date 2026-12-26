@@ -2,10 +2,12 @@
 // where a side is { doc, name, vp, units: [{ id, op, name, wounds, left }] }.
 import { SIDES, otherSide } from "../game/side.js";
 import { TURNS } from "./events.js";
+import { OPS, SCORES } from "./scoring.js";
 
 const newCounts = () => ({
   attacks: 0, shots: 0, shotDamage: 0, fights: 0, fightDamage: 0, damage: 0, taken: 0, kills: 0, lost: 0,
-  dice: 0, hits: 0, crits: 0, objectives: 0, objectiveVp: 0, secrets: 0, secretVp: 0, vp: 0,
+  dice: 0, hits: 0, crits: 0, vp: 0,
+  captures: 0, objectives: 0, objectiveVp: 0, secrets: 0, secretVp: 0, killVp: 0, primaryVp: 0,
   ploys: 0, cp: 0, activations: 0, engage: 0, conceal: 0,
 });
 
@@ -13,7 +15,7 @@ function newSide({ units }) {
   const empty = u => ({ ...u, ...newCounts(), actions: {}, hurt: {} });
   return {
     total: newCounts(), turns: Object.fromEntries(TURNS.map(t => [t, newCounts()])),
-    actions: {}, weapons: {}, ploys: {},
+    actions: {}, weapons: {}, ploys: {}, missions: {},
     units: new Map(units.map(u => [u.id, empty(u)])),
     // An operative that was taken out of the team after it was written down still counts.
     unit(id) {
@@ -53,8 +55,12 @@ const count = {
     addTo(other.unit(e.target).hurt, e.by, e.back);
   },
   objective(own, _, e) {
-    const kind = e.what === "secret" ? { secrets: 1, secretVp: e.vp } : { objectives: 1, objectiveVp: e.vp };
-    add(own, e, e.by, { vp: e.vp, ...kind });
+    const { name, op, count: counted } = SCORES[e.what];
+    add(own, e, e.by, { vp: e.vp, [OPS[op].key]: e.vp, ...(counted && { [counted]: 1 }) });
+    const id = `${e.what}|${e.label}`, { what, label } = e;
+    const mission = own.missions[id] ||= { kind: name, what, label, times: 0, vp: 0 };
+    mission.times++;
+    mission.vp += e.vp;
   },
   ploy(own, _, e) {
     add(own, e, null, { ploys: 1, cp: e.cp });
@@ -70,10 +76,10 @@ export function statsOf(report) {
   const sides = { mine: newSide(report.mine), theirs: newSide(report.theirs) };
   for (const e of report.events) count[e.type]?.(sides[e.side], sides[otherSide(e.side)], e);
   return Object.fromEntries(SIDES.map(key => {
-    const { units, weapons, total, turns, actions, ploys } = sides[key], { doc, name, vp } = report[key];
+    const { units, weapons, total, turns, actions, ploys, missions } = sides[key], { doc, name, vp } = report[key];
     const byDamage = (a, b) => b.damage - a.damage || b.kills - a.kills;
     return [key, {
-      doc, name, score: vp, total, turns, actions, ploys,
+      doc, name, score: vp, total, turns, actions, ploys, missions: Object.values(missions),
       units: [...units.values()], weapons: Object.values(weapons).sort(byDamage),
     }];
   }));

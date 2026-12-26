@@ -1,6 +1,7 @@
 // How each kind of operative does, in one game or in many.
 const ADDED = [
-  "attacks", "damage", "taken", "kills", "lost", "vp", "objectives", "secrets", "activations", "engage", "conceal",
+  "attacks", "damage", "taken", "kills", "lost", "vp", "captures", "objectives", "secrets",
+  "activations", "engage", "conceal",
 ];
 
 // How much an operative was worth: damage, and points that weigh more.

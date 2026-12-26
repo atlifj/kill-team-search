@@ -1,6 +1,6 @@
 // What the players write down in "Uber nerd", and what it does to the counters.
 // attack:     { side, by, target, how, weapon, dice, hits, crits, saved, damage, back, kill, backKill }
-// objective:  { side, by, what, label, vp }
+// objective:  { side, by, what, label, vp }: any points. what is a key of SCORES, by is "" for the whole team
 // ploy:       { side, name, cp }
 // activation: { side, by, order, actions }
 // Everything also has { id, turn, type }. by and target are ids of single operatives.
@@ -8,7 +8,6 @@ import { otherSide } from "../game/side.js";
 
 export const TURNS = [1, 2, 3, 4];
 export const HOW = { shoot: "Shoot", fight: "Fight" };
-export const WHAT = { objective: "Objective", secret: "Secret mission" };
 export const ORDERS = { engage: "Engage", conceal: "Conceal" };
 export const ACTIONS = [
   "Reposition", "Dash", "Fall Back", "Charge", "Shoot", "Fight", "Pick Up Marker", "Place Marker", "Mission action",

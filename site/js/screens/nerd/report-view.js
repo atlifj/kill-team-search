@@ -3,10 +3,12 @@ import { SIDES, otherSide } from "../../core/game/side.js";
 import { eventText } from "../../core/nerd/event-text.js";
 import { TURNS } from "../../core/nerd/events.js";
 import { didSomething, worth } from "../../core/nerd/operatives.js";
+import { OPS } from "../../core/nerd/scoring.js";
 import { perAttack, percent, round, statsOf } from "../../core/nerd/stats.js";
 import { el, where } from "../../ui/dom.js";
 import { foldOut } from "../../ui/fold-out.js";
 import { table } from "../../ui/table.js";
+import { reportCharts } from "./charts.js";
 import { findingsView } from "./findings-view.js";
 import { nameIn } from "./units.js";
 
@@ -15,8 +17,8 @@ const TOTALS = [
   ["Damage per shooting attack", t => round(perAttack(t.shotDamage, t.shots))],
   ["Damage per fight", t => round(perAttack(t.fightDamage, t.fights))],
   ["Dice that hit", t => percent(t.hits, t.dice)], ["Critical hits", t => t.crits],
-  ["Objectives", t => `${t.objectives} (${t.objectiveVp} VP)`],
-  ["Secret missions", t => `${t.secrets} (${t.secretVp} VP)`],
+  ["Objectives captured", t => t.captures],
+  ...Object.values(OPS).map(({ name, key, max }) => [name, t => `${t[key]} of ${max} VP`]),
   ["Ploys", t => `${t.ploys} (${t.cp} CP)`], ["Activations", t => t.activations],
 ];
 const list = counts => Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([name, n]) => `${name} ${n}`).join(", ");
@@ -39,7 +41,7 @@ function status({ lost, left, wounds }) {
 }
 const unitTable = ({ units }, enemyName) => table([
   ["Operative", u => u.name], ["Attacks", u => u.attacks], ["Damage", u => u.damage], ["Took out", u => u.kills],
-  ["Taken", u => u.taken], ["VP", u => u.vp], ["Activations", u => u.activations],
+  ["Taken", u => u.taken], ["VP", u => u.vp], ["Captured", u => u.captures], ["Activations", u => u.activations],
   ["Engage / Conceal", u => (u.activations ? `${u.engage} / ${u.conceal}` : "–")],
   ["Actions", u => list(u.actions) || "–"],
   ["Hurt", u => Object.entries(u.hurt).filter(h => h[1]).map(([id, n]) => `${enemyName(id)} ${n}`).join(", ") || "–"],
@@ -65,7 +67,7 @@ export function reportView(report) {
     el("li", { textContent: `Turning point ${e.turn}. ${eventText(e, names)}` })));
   return [
     el("p", { className: "result" }, `${mine.name} ${mine.score} – ${theirs.score} ${theirs.name}`),
-    findingsView([stats]),
+    findingsView([stats]), reportCharts(stats),
     el("h3", { textContent: "Both teams" }), totals(stats),
     el("h3", { textContent: "Turning points" }), turnTable(stats),
     SIDES.map(side => sideSection(stats, side, names)),

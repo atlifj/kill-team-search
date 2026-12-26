@@ -36,6 +36,14 @@ function render() {
 }
 onDraftChange(render);
 
+// The charts are drawn for the width of the screen, so they are drawn again when a phone is turned.
+let width = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === width) return;
+  width = innerWidth;
+  if (isNerd && location.hash === "#nerd" && tab !== "log") render();
+});
+
 function openReport(id) {
   tab = "compare";
   openId = id;
