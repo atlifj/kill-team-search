@@ -1,10 +1,15 @@
 // What the game screen shows right now. Not saved.
+import { emptySituation } from "../../core/shoot/boxes.js";
 import { game, saveGame } from "../../data/game-store.js";
 import { forgetFoldOuts } from "../../ui/fold-out.js";
 import { $ } from "../../ui/dom.js";
 
+// shoot: "Can I shoot?" is open. situation: what is chosen in its boxes.
 // openCard: the operative whose card is shown. pinned: the rule shown at the top of the right side.
-const fresh = () => ({ teamFilter: "", teamQuery: "", openCard: { mine: null, theirs: null }, pinned: null });
+const fresh = () => ({
+  teamFilter: "", teamQuery: "", openCard: { mine: null, theirs: null }, pinned: null, shoot: false,
+  situation: emptySituation(),
+});
 export const view = fresh();
 export function forgetView() {
   Object.assign(view, fresh());

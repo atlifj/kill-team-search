@@ -4,6 +4,7 @@ import { eventText } from "../site/js/core/nerd/event-text.js";
 import { landDamage } from "../site/js/core/nerd/events.js";
 import { findings } from "../site/js/core/nerd/findings.js";
 import { operativeTable } from "../site/js/core/nerd/operatives.js";
+import { countsForKillOp } from "../site/js/core/nerd/kill-op.js";
 import { killGrade, primaryBonus, scoredIn } from "../site/js/core/nerd/scoring.js";
 import { resultOf, statsOf } from "../site/js/core/nerd/stats.js";
 import { byOpponent, missions, points, progress, winning } from "../site/js/core/nerd/trends.js";
@@ -155,4 +156,14 @@ test("a wrong or damaged file changes nothing", () => {
   assert.throws(() => restoreBackup(JSON.stringify(more)), /full/);
   storage.full = "";
   assert.equal(backupText().replace(/"date":"[^"]*",/, ""), before);
+});
+test("operatives that the rules leave out do not count for the kill op", () => {
+  const vermin = [{ title: "Mutoid Vermin", text: "Ignored for your opponent’s kill op" }];
+  assert.equal(countsForKillOp("Small: It is ignored for your\nopponent’s kill/ elimination op"), false);
+  assert.equal(countsForKillOp("a rule that states it is ignored for the kill/ elimination op"), true);
+  assert.equal(countsForKillOp("Keywords: CHAOS, MUTOID VERMIN, CURSEMITE", vermin), false);
+  assert.equal(countsForKillOp("Keywords: CHAOS, MUTANT", vermin), true);
+  const page = "Drone: It is ignored for your opponent’s kill op";
+  assert.equal(countsForKillOp("Keywords: MARKER, DRONE\nMore text", [], page), false);
+  assert.equal(countsForKillOp("Keywords: MARKER, LEADER", [], page), true);
 });

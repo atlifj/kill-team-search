@@ -2,9 +2,12 @@
 import { docLabel, isTeam } from "../../core/books/book-info.js";
 import { byOrder } from "../../core/books/categories.js";
 import { search } from "../../core/search/search.js";
+import { withoutRepeats } from "../../core/search/updates.js";
 import { library } from "../../data/library.js";
+import { updatesOf } from "../../data/updates.js";
 import { $, el, fill, onPress, pressed, resultCount } from "../../ui/dom.js";
 import { resultCard } from "./result-card.js";
+import { drawShoot, isShooting, toggleShoot } from "./shoot-box.js";
 
 const PAGE_SIZE = 40;
 const IDLE = "Type a rule, an operative or a ploy. Or choose a team.";
@@ -26,9 +29,11 @@ function categoryButtons(records) {
 function render() {
   const query = $("q").value.trim(), doc = $("doc").value, inScope = search(library.records, { query, doc });
   categoryButtons(query || doc ? inScope : library.records.filter(r => !r.whole));
-  const idle = !query && !doc && !category;
+  drawShoot(doc);
+  const idle = !query && !category && (!doc || isShooting());
   let hits = category ? search(library.records, { query, doc, category }) : inScope;
   if (doc && !query) hits = [...hits].sort((a, b) => byOrder(a.category, b.category) || a.page - b.page);
+  hits = idle ? [] : withoutRepeats(hits, updatesOf);
   const visible = hits.slice(0, shown), left = hits.length - visible.length;
   $("count").textContent = idle ? IDLE : hits.length ? resultCount(hits.length) : NOTHING;
   $("hint").hidden = idle || !visible.some(r => r.docId && !r.local);
@@ -49,6 +54,7 @@ export function refreshSearch() {
   render();
 }
 
+$("allShoot").onclick = () => { toggleShoot(); restart(); };
 $("search").onsubmit = e => { e.preventDefault(); $("q").blur(); };
 $("q").oninput = $("doc").onchange = () => restart();
 

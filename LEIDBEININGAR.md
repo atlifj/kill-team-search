@@ -41,7 +41,7 @@ Flipinn "Uber nerd" efst skráir hver gerir hvað. Appið spyr fyrst hvort þú 
      - "Objective captured": hver náði hvaða objective.
      - "Crit op": stig fyrir objectives sem allt liðið fær, til dæmis í lok umferðar.
      - "Tac op": secret mission liðsins.
-     - "Kill op": appið telur fallna andstæðinga og stingur upp á stigunum.
+     - "Kill op": appið telur fallna andstæðinga og stingur upp á stigunum. Það sleppir köllum sem telja ekki samkvæmt reglunum, til dæmis Bomb Squig, og segir hverjir það eru.
      - "Primary op": í lok leiks. Appið reiknar helminginn af stigunum í op-inu sem þú valdir.
      - Mest er hægt að fá 6 stig fyrir crit, tac og kill op, og 3 fyrir primary op. Appið lætur vita ef farið er yfir.
    - "Ploy": hvaða ploy var notað og hvað það kostaði.
@@ -63,6 +63,18 @@ Skýrslan veit bara það sem er skráð. Samanburðurinn er bestur eftir þrjá
 - `"control range"`: nákvæmlega þessi orð í þessari röð
 - `stun | shock`: annað hvort orðið
 - `smoke -grenade`: án orðsins grenade
+
+Ef regla hefur breyst sést það undir henni: "Changed by an update".
+
+### Má ég skjóta?
+"Can I shoot?" er hægra megin í leiknum og líka í "Search all".
+1. Fylltu út alla gluggana eða bara þá sem þú ert að velta fyrir þér: skipun, vopn, hæð, hvað er á milli, fjarlægð og mapp.
+2. Appið svarar "Yes", "No" eða "It depends" og segir hvers vegna.
+3. Undir svarinu eru reglurnar sjálfar og reglur liðanna sem geta breytt svarinu.
+
+Í leiknum koma vopnin frá köllunum sem eru enn með. Í "Search all" velurðu fyrst lið. Svarið er stutt samantekt, reglubókin ræður.
+
+Reglur um möpp eru undir "Killzones" og verkefni úr mission packs undir "Missions".
 
 ## Bæta við nýjum reglum eða liði
 1. Opnaðu "My rulebooks" og veldu "Add PDF files" eða möppu.

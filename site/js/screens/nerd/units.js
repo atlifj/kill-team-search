@@ -1,6 +1,7 @@
 // The operatives of both teams, as the log and the reports need them.
+import { countsForKillOp } from "../../core/nerd/kill-op.js";
 import { game } from "../../data/game-store.js";
-import { context, isPicked } from "../game/context.js";
+import { context, isPicked, ofTeam } from "../game/context.js";
 import { unitsOf } from "../game/units.js";
 
 const nameOf = ({ op, nr, variant }) => `${op}${nr ? ` ${nr}` : ""}${variant ? ` (${variant})` : ""}`;
@@ -10,6 +11,9 @@ export function team(side) {
   const c = context(side);
   if (!c.doc) return { side, ready: false, units: [], ploys: [] };
   const units = unitsOf(c).map(u => ({ ...u, name: nameOf(u) }));
+  const rules = ofTeam(c.doc.id, "Faction rules");
+  const pages = new Map(ofTeam(c.doc.id, "Full page").map(r => [r.page, r.text]));
+  for (const u of units) u.counts = countsForKillOp(u.r?.text, rules, pages.get(u.r?.page));
   return { side, name: c.doc.name, doc: c.doc.id, ready: isPicked(c) && units.length > 0, units, ploys: c.data.ploys };
 }
 

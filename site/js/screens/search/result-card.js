@@ -3,7 +3,7 @@ import { snippet } from "../../core/search/excerpt.js";
 import { inName } from "../../core/search/search.js";
 import { el } from "../../ui/dom.js";
 import { pageButton } from "../../ui/page-viewer.js";
-import { recordBody, whereText } from "../../ui/record.js";
+import { recordBody, updatesUnder, whereText } from "../../ui/record.js";
 import { ruleText } from "../../ui/rule-text.js";
 import { highlight } from "../../ui/terms.js";
 
@@ -22,5 +22,5 @@ export function resultCard(r, query) {
   return el("article", {},
     el("p", { className: "tag", textContent: r.category }), el("h3", {}, highlight(r.title, query)),
     el("p", { className: "where", textContent: whereText(r) }),
-    r.text && (isShort ? recordBody(r, query) : shortText(r, query)), pageButton(r));
+    r.text && (isShort ? recordBody(r, query) : shortText(r, query)), updatesUnder(r, query), pageButton(r));
 }

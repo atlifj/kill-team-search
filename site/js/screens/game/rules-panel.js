@@ -1,9 +1,13 @@
 // The right side: the rules both players share.
 import { byOrder } from "../../core/books/categories.js";
 import { search } from "../../core/search/search.js";
-import { $, button, el, fill, plainButton, pressed, resultCount, where } from "../../ui/dom.js";
-import { recordBody, ruleRow, whereText } from "../../ui/record.js";
+import { withoutRepeats } from "../../core/search/updates.js";
+import { updatesOf } from "../../data/updates.js";
+import { $, button, el, fill, keepFocus, plainButton, pressed, resultCount, where } from "../../ui/dom.js";
+import { recordBody, ruleRow, updatesUnder, whereText } from "../../ui/record.js";
+import { shootPanel } from "../shoot/shoot-panel.js";
 import { SCOPES, recordsIn } from "./rule-scopes.js";
+import { shootTeams } from "./shoot-teams.js";
 import { showPressed } from "./team-panel.js";
 import { view } from "./view.js";
 
@@ -13,6 +17,7 @@ let scope = "game";
 function setScope(id) {
   scope = id;
   view.pinned = null;
+  view.shoot = false;
   renderRules();
   $("rules").scrollTop = 0;
 }
@@ -24,7 +29,8 @@ function noteOf(r) {
 }
 
 function results(records, query) {
-  const hits = search(records, { query }), more = hits.length > MOST ? `, showing ${MOST}` : "";
+  const hits = withoutRepeats(search(records, { query }), updatesOf);
+  const more = hits.length > MOST ? `, showing ${MOST}` : "";
   const row = (r, i) => ruleRow(r, {
     query, startOpen: i < 2 && !r.areas, note: [r.category, noteOf(r)].filter(Boolean).join(" · "),
   });
@@ -45,19 +51,38 @@ function everything(records) {
 const pinnedRule = r => el("section", { className: "pinned", tabIndex: -1 },
   el("div", { className: "group-head" },
     el("h3", { textContent: r.title }), plainButton("Close", () => { view.pinned = null; renderRules(); })),
-  where(whereText(r)), recordBody(r) || el("p", { textContent: `See page ${r.page} in the rulebook.` }));
+  where(whereText(r)), recordBody(r) || el("p", { textContent: `See page ${r.page} in the rulebook.` }),
+  updatesUnder(r));
 
 function content(query) {
   if (query) return results(recordsIn(scope), query);
+  if (view.shoot) {
+    const change = situation => { view.situation = situation; keepFocus(renderRules); };
+    return shootPanel({ id: "shoot", situation: view.situation, teams: shootTeams(), change });
+  }
   if (scope === "all") return where("Type to search every team and document.");
   return everything(recordsIn(scope));
 }
 
-export function renderRules() {
-  fill($("ruleScopes"), Object.entries(SCOPES).map(([id, { name }]) =>
-    button(name, () => setScope(id), pressed(id === scope))));
-  showPressed($("ruleScopes"));
-  fill($("ruleResults"), view.pinned && pinnedRule(view.pinned), content($("ruleSearch").value.trim()));
+function toggleShoot() {
+  view.shoot = !view.shoot;
+  view.pinned = null;
+  $("ruleSearch").value = "";
+  keepFocus(renderRules);
 }
 
-$("ruleSearch").oninput = () => { view.pinned = null; renderRules(); };
+export function renderRules() {
+  const query = $("ruleSearch").value.trim(), isShooting = view.shoot && !query;
+  const shootButton = button("Can I shoot?", toggleShoot,
+    { id: "canIShoot", className: "shoot-button", ...pressed(isShooting) });
+  fill($("ruleScopes"), shootButton, Object.entries(SCOPES).map(([id, { name }]) =>
+    button(name, () => setScope(id), pressed(id === scope && !isShooting))));
+  showPressed($("ruleScopes"));
+  fill($("ruleResults"), view.pinned && pinnedRule(view.pinned), content(query));
+}
+
+$("ruleSearch").oninput = () => {
+  view.pinned = null;
+  renderRules();
+  $("rules").scrollTop = 0;
+};

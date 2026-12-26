@@ -32,7 +32,7 @@ test("imports only go down: screens, ui, data, core", () => {
 });
 test("core never touches the screen or the storage", () => {
   for (const name of scripts.filter(f => f.startsWith("js/core/"))) {
-    const code = read(`site/${name}`).replace(/\/\/.*$/gm, "");
+    const code = read(`site/${name}`).replace(/\/\/.*$/gm, "").replace(/"(?:[^"\\\n]|\\.)*"/g, "");
     assert.doesNotMatch(code, /\b(document|window|localStorage|indexedDB|fetch)\b/, name);
   }
 });

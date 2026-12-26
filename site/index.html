@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/frame.css">
 <link rel="stylesheet" href="css/game.css">
 <link rel="stylesheet" href="css/rules.css">
+<link rel="stylesheet" href="css/shoot.css">
 <link rel="stylesheet" href="css/card.css">
 <link rel="stylesheet" href="css/setup.css">
 <link rel="stylesheet" href="css/small-screen.css">
@@ -54,7 +55,8 @@
     <input id="q" type="search" placeholder="Search every team and document" aria-label="Search every team and document" autocomplete="off" enterkeyhint="search">
     <select id="doc" aria-label="Team or document"></select>
   </form>
-  <button type="button" class="plain" data-help>How to search: + " " | -</button>
+  <div class="row"><button type="button" id="allShoot" class="shoot-button">Can I shoot?</button><button type="button" class="plain" data-help>How to search: + " " | -</button></div>
+  <section id="shootBox" aria-label="Can I shoot?" hidden></section>
   <div id="categories" class="tabs" role="group" aria-label="Categories"></div>
   <p id="count" class="count" aria-live="polite"></p>
   <p id="hint" class="where" hidden>Showing names and page numbers. Add your PDFs under My rulebooks to read the rules here.</p>

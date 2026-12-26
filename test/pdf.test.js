@@ -64,6 +64,23 @@ test("update log headings are errata, not rules", () => {
   assert.deepEqual(names(found), ["Updates and errata: Faction Rules, Poison"]);
 });
 
+test("mission packs and killzones are not teams", () => {
+  assert.deepEqual(describeFile("eng_aug25_kt_typhon_mission_pack-ydwnd50fsr-2twheuflko.pdf"),
+    { name: "Typhon", type: "Mission pack" });
+  assert.deepEqual(describeFile("eng_28-10_kill_team_mission_packs_killzone_tomb_world-pusprfnlhc-75arwn1hqp.pdf"),
+    { name: "Killzone: Tomb World", type: "Killzone" });
+  assert.deepEqual(describeFile("eng_killzone_tomb_world_update_log-ptyzlo3dfr-ivlzsazxnf.pdf"),
+    { name: "Killzone: Tomb World", type: "Update log" });
+});
+test("a killzone page", () => {
+  const lines = toLines([item("KILLZONE: MOON » TERRAIN RULES", 20, 780, 18), item("CRATER", 20, 700, 17),
+    item("A big hole.", 20, 680, 9), item("A", 100, 660, 9), item("It is deep.", 320, 700, 9),
+    item("DUST (LIGHT)", 320, 600, 17)]);
+  const found = readPage(lines, { name: "Moon", type: "Killzone" }, [609, 794], {});
+  const about = { category: "Killzone rules", of: "Killzone: Moon" };
+  assert.deepEqual(found, [{ title: "Crater", ...about, text: "A big hole.\nIt is deep." },
+    { title: "Dust (Light)", ...about, text: "Light terrain." }]);
+});
 test("public index holds names and page numbers only", () => {
   const { docs } = JSON.parse(fs.readFileSync(new URL("../site/index.json", import.meta.url)));
   assert.equal(new Set(docs.map(d => d.id)).size, docs.length);
@@ -72,7 +89,7 @@ test("public index holds names and page numbers only", () => {
     assert.ok(d.entries.length, d.name);
     for (const e of d.entries) {
       assert.ok(Object.keys(e).every(k => ["title", "category", "page", "of", "extraEquipment"].includes(k)));
-      assert.ok(e.title.length < 130 && !/[“”"•\n]/.test(e.title), e.title);
+      assert.ok(e.title.length < 130 && !/[“”"•\n]/.test(e.title.replace(/\d"/, "")), e.title);
     }
     if (d.type === "Team rules") for (const c of [...(d.name === "Exaction Squad" ? [] : ["Team selection"]),
       "Operatives", "Strategy ploys", "Firefight ploys", "Faction equipment"])

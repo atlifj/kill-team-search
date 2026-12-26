@@ -21,9 +21,11 @@ const lastName = what => game.log.events.findLast(e =>
   e.what === what && e.label && what !== "capture" && (e.side === draft.side || what === "objective"))?.label || "";
 
 function killTip(other) {
-  const out = other.units.filter(u => u.wounds?.state === "out").length, started = other.units.length;
+  const counted = other.units.filter(u => u.counts), left = other.units.filter(u => !u.counts).map(u => u.name);
+  const out = counted.filter(u => u.wounds?.state === "out").length, started = counted.length;
   const grade = killGrade(started, out);
-  const seen = `${out} of ${started} opponents are out`;
+  const seen = `${left.length ? `Not counted by the rules: ${left.join(", ")}. ` : ""}`
+    + `${out} of ${started} opponents are out`;
   return { left: grade === null ? 1 : Math.max(0, grade - scored("kill")),
     text: grade === null ? `${seen}.` : `${seen}: that is ${grade} VP, and ${scored("kill")} are written down. `
       + "At the end of the battle the higher kill grade gives 1 more." };

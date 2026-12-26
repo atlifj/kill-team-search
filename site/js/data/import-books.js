@@ -5,7 +5,7 @@ import { pickNew } from "../core/books/new-files.js";
 import { PARSER_VERSION } from "../core/pdf/read-pdf.js";
 import { getFile } from "./book-store.js";
 import { game } from "./game-store.js";
-import { keepBook, library, refresh } from "./library.js";
+import { dropBook, keepBook, library, refresh } from "./library.js";
 
 const NOT_A_TEAM = "If it is not a team, press Edit and choose Other rules.";
 export const isPdf = file => /\.pdf$/i.test(file.name);
@@ -39,7 +39,10 @@ export async function rereadOldBooks(say) {
   const old = library.books.filter(b => b.version !== PARSER_VERSION);
   for (const [i, book] of old.entries()) {
     say(`Updating your rulebooks: ${i + 1} of ${old.length}`);
-    try { await keepBook(await getFile(book.id), fileNameOf(book)); } catch (error) { console.warn(book.name, error); }
+    try {
+      const read = await keepBook(await getFile(book.id), fileNameOf(book));
+      if (read.id !== book.id) await dropBook(book.id); // it was known by a wrong name
+    } catch (error) { console.warn(book.name, error); }
   }
   if (old.length) { refresh(); say(""); }
 }

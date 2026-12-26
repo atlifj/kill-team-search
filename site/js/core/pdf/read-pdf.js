@@ -7,7 +7,7 @@ import { textOf, toLines } from "./lines.js";
 import { readPage } from "./read-page.js";
 
 // Raise this when the result changes: saved rulebooks are then read again.
-export const PARSER_VERSION = 4;
+export const PARSER_VERSION = 5;
 
 // The back of the same card: add only what is new.
 function addToSame(same, entry) {

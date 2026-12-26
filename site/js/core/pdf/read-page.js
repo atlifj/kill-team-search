@@ -1,6 +1,7 @@
 // Decides what kind of page this is and reads its entries.
 import { readCards } from "./cards.js";
 import { near } from "./lines.js";
+import { readMissionPack } from "./mission-pack.js";
 import { isStatLine, readOperatives } from "./operatives.js";
 import { readCoreRules, readTournament, readUpdateLog, readWeaponRules } from "./sections.js";
 
@@ -12,6 +13,7 @@ export function readPage(lines, meta, [width, height], state = {}) {
     return lines.some(l => l.s === "WEAPON RULES") ? readWeaponRules(lines, width) : readCoreRules(lines, width);
   }
   if (meta.type === "Tournament companion") return readTournament(lines, width);
+  if (["Mission pack", "Killzone"].includes(meta.type)) return readMissionPack(lines, width);
   if (state.log) return readUpdateLog(lines, width, meta.name === "Approved Ops" ? 15 : 12);
   if (state.guide || width > 600) return [];
   return lines.some(isStatLine) ? readOperatives(lines, width) : readCards(lines, meta, width, height, state);

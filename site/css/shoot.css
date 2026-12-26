@@ -1,0 +1,22 @@
+/* "Can I shoot?" */
+.shoot { padding: .4rem 0 .2rem; }
+.shoot-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem .8rem; }
+.shoot-boxes label { margin: 0; font-size: .95rem; }
+.shoot-boxes select { padding: .4rem .5rem; text-overflow: ellipsis; }
+.answer {
+  --mark: var(--accent);
+  margin: 1rem 0 .4rem;
+  padding: .7rem 1rem;
+  background: var(--panel);
+  border-left: 6px solid var(--mark);
+}
+.answer.yes { --mark: #6fb06a; }
+.answer.no { --mark: #e2604f; }
+.answer h3 { color: var(--mark); }
+.answer ul { margin: .4rem 0; padding-left: 1.2rem; }
+.answer li { margin: .25rem 0; }
+.answer li.no, .answer li.need { font-weight: 600; }
+.answer li::marker { color: var(--mark); }
+.shoot-button[aria-pressed=true] { background: var(--accent); color: #000; }
+.rule-update { margin: .6rem 0; padding: .1rem .8rem; border-left: 3px solid var(--accent); }
+.rule-update h4 { margin: .4rem 0; font-size: 1rem; }

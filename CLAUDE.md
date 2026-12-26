@@ -11,10 +11,10 @@ Höfundarréttur er hjá Games Workshop: aldrei birta reglutexta eða PDF á opn
 
 ## Uppbygging
 `site/` er öll síðan (hreint HTML/JS, engin byggingarskref). `site/js` skiptist í lög, og hvert lag má bara nota sig sjálft og lögin fyrir ofan í þessum lista:
-- `core/` hreinar reglur, snerta aldrei skjáinn eða geymsluna. `search` leit og leitarmerki, `pdf` les PDF spjald fyrir spjald, `roster` liðsval, `game` teljarar, sár og afritaskrá, `books` nöfn og flokkar bóka, `nerd` skráning, tölfræði og niðurstöður
+- `core/` hreinar reglur, snerta aldrei skjáinn eða geymsluna. `search` leit og leitarmerki, `pdf` les PDF spjald fyrir spjald, `roster` liðsval, `game` teljarar, sár og afritaskrá, `books` nöfn og flokkar bóka, `nerd` skráning, tölfræði og niðurstöður, `shoot` svörin við "Can I shoot?"
 - `data/` geymsla í vafranum. Bækur í IndexedDB (`book-store`), leikir, skýrslur og útlit í localStorage
 - `ui/` sameiginlegir hlutar: `dom`, texti reglna, mynd af spjaldi, síðuskoðari, takkar og töflur
-- `screens/` skjáirnir: `game`, `nerd`, `games` (vista, opna, ljúka, afrit), `search`, `books`, `settings`
+- `screens/` skjáirnir: `game`, `nerd`, `games` (vista, opna, ljúka, afrit), `shoot` (gluggarnir "Can I shoot?", notaðir í leiknum og Search all), `search`, `books`, `settings`
 - `app.js` ræsir og skiptir um skjá
 
 Önnur mappa: `../KillTeam reglur` eru PDF-skjölin (utan við verkefnið, ekki í git).
@@ -45,8 +45,20 @@ Git er bara á þessari tölvu. Ekki ýta neinu á netið nema notandinn biðji 
 - Stig: `core/nerd/scoring.js` hefur nöfn, hámörk og kill op töfluna úr Approved Ops 2026 (flett upp á wahapedia.ru, spjöldin eru ekki í PDF-skjölunum). Uppfæra þarf skrána þegar nýr pakki kemur. Bara nöfn og tölur, aldrei reglutexta
 - `what` í stigaatburði: `capture` og `objective` telja í crit op, `secret` er tac op (eldri skráningar nota sömu lykla), `kill`, `primary`
 - Samantekt margra leikja er í `core/nerd/trends.js`, myndrit í `ui/line-chart.js` og `ui/pie-chart.js`. Litir op-anna eru fastir í `css/charts.css` og valdir fyrir litblinda
+- `core/nerd/kill-op.js` finnur kalla sem telja ekki í kill op (Bomb Squig, drónar o.fl.) úr texta bókanna
 - Umferðir (turning points) eru bara hér. Notandinn vill þær ekki á leikjaskjánum
 - Nýtt lið eða Reset hreinsar skráninguna, appið spyr fyrst
+
+## Can I shoot?
+- `core/shoot/boxes.js` hefur spurningarnar, `answer.js` svörin og `maps.js` það sem er sérstakt við hvert mapp. Svörin eru með okkar orðum, aldrei reglutexti
+- Hver lína vísar í heiti reglna (`see`), og `related.js` finnur þær í bókum notandans. `"kort|heiti"` er regla í killzone-bók
+- Terrain-reglur úr stóru Core Book eru ekki í PDF-skjölunum (bara Lite og uppfærslur). Þær voru flettar upp á wahapedia.ru: Vantage, Obscured, Volkus, Gallowdark og Bheta-Decima
+- PDF-in segja ekki hvort vopn er fyrir skot eða návígi. `isRanged` í `weapons.js` giskar eftir nafni og reglum
+
+## Mission packs og killzones
+- `core/pdf/mission-pack.js` les þau. Gerð bókar er `Mission pack` eða `Killzone`, flokkar `Missions` og `Killzone rules`. Heitin ráðast af skráarnafni í `book-id.js`
+- `Missions` eru ekki í "Game rules" í leiknum, þau hafa eigin takka
+- Uppfærslur birtast undir reglunni sem þær breyttu (`core/search/updates.js`). Textinn í PDF-skjölum liðanna er oftast þegar með breytingunni
 
 ## Liðsval
 - Skref: lið, kallar, búnaður, ploys. Ekkert hámark er á ploys, valið styttir bara listann
@@ -62,6 +74,6 @@ Git er bara á þessari tölvu. Ekki ýta neinu á netið nema notandinn biðji 
 
 ## Staða
 - Prófað í vafra með öllum 50 liðum í tölvustærð, helstu skjáir í símastærð
-- Prófað: innlestur á 55 PDF, án nets, eldri vistaðir leikir og litir, staka skjalið í Chrome og Edge
+- Prófað: innlestur á 71 PDF, án nets, eldri vistaðir leikir og litir, staka skjalið í Chrome og Edge
 - Óprófað: alvöru sími, hýsing, mappuleyfi vafrans
 - Eftir: Word, vefsíður, OCR
