@@ -1,4 +1,5 @@
-// "Settings": the name and colours of the app.
+// "Settings": the name and colours of the app, and the key for "Ask the rules".
+import { forgetKey, hasKey, saveKey } from "../../data/ask.js";
 import { DEFAULT_LOOK, readLook, saveLook } from "../../data/settings.js";
 import { $ } from "../../ui/dom.js";
 import { applyLook } from "../../ui/look.js";
@@ -10,7 +11,21 @@ const fillForm = look => { for (const key of Object.keys(DEFAULT_LOOK)) form.ele
 export function showSettings() {
   fillForm(readLook());
   say("");
+  showKey();
 }
+
+// The key itself is never shown again.
+function showKey(text = hasKey() ? "A key is saved." : "") {
+  $("apiKey").value = "";
+  $("keyRemove").hidden = !hasKey();
+  $("keyStatus").textContent = text;
+}
+$("keyForm").onsubmit = e => {
+  e.preventDefault();
+  try { saveKey($("apiKey").value); showKey("Saved. You can now use Ask the rules."); }
+  catch (error) { $("keyStatus").textContent = error.message; }
+};
+$("keyRemove").onclick = () => { forgetKey(); showKey("The key is removed from this browser."); };
 
 form.oninput = () => applyLook(chosen()); // shows the change right away
 form.onsubmit = e => {

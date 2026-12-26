@@ -3,12 +3,13 @@ import { emptySituation } from "../../core/shoot/boxes.js";
 import { game, saveGame } from "../../data/game-store.js";
 import { forgetFoldOuts } from "../../ui/fold-out.js";
 import { $ } from "../../ui/dom.js";
+import { newAsk } from "../ask/ask-panel.js";
 
-// shoot: "Can I shoot?" is open. situation: what is chosen in its boxes.
+// tool: "shoot" when "Can I shoot?" is open, "ask" when "Ask the rules" is. situation: what is chosen in its boxes.
 // openCard: the operative whose card is shown. pinned: the rule shown at the top of the right side.
 const fresh = () => ({
-  teamFilter: "", teamQuery: "", openCard: { mine: null, theirs: null }, pinned: null, shoot: false,
-  situation: emptySituation(),
+  teamFilter: "", teamQuery: "", openCard: { mine: null, theirs: null }, pinned: null, tool: "",
+  situation: emptySituation(), ask: newAsk(),
 });
 export const view = fresh();
 export function forgetView() {

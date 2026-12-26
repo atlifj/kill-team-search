@@ -9,7 +9,7 @@ import { shootPanel } from "../shoot/shoot-panel.js";
 const RULES = ["Abilities", "Actions", "Faction rules", "Strategy ploys", "Firefight ploys", "Faction equipment"];
 let open = false, situation = emptySituation();
 export const isShooting = () => open;
-export const toggleShoot = () => { open = !open; };
+export const toggleShoot = (on = !open) => { open = on; };
 
 function teamOf(id) {
   const doc = library.docs.get(id);

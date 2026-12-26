@@ -8,7 +8,12 @@ import { renderTeam } from "./team-panel.js";
 import { forgetView, onRedraw, view } from "./view.js";
 
 const scrolled = { mine: 0, theirs: 0 };
-onRedraw(renderTeam);
+// "Can I shoot?" and "Ask the rules" depend on the teams and on who is still in the game.
+function renderBoth() {
+  renderTeam();
+  if (view.tool) renderRules();
+}
+onRedraw(renderBoth);
 
 // On a small screen one side is shown at a time.
 function show(what) { $("game").dataset.show = what; renderTeam(); }
@@ -42,8 +47,8 @@ export function resetGameScreen() {
   renderRules();
 }
 
-// Wounds and points may have changed on the Uber nerd page.
-export const showGame = renderTeam;
+// Wounds and points may have changed on the Uber nerd page, and the key for questions under Settings.
+export const showGame = renderBoth;
 
 export function refreshGame() {
   setTerms(library.records, openRule);

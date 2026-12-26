@@ -74,6 +74,18 @@ Ef regla hefur breyst sést það undir henni: "Changed by an update".
 
 Í leiknum koma vopnin frá köllunum sem eru enn með. Í "Search all" velurðu fyrst lið. Svarið er stutt samantekt, reglubókin ræður.
 
+### Spyrja um reglurnar
+"Ask the rules" er við hliðina á "Can I shoot?". Claude les reglubækurnar, svarar og vísar í reglurnar.
+1. Búðu til API-lykil á https://platform.claude.com/ og settu inneign og hámark á eyðslu þar.
+2. Opnaðu "Settings", límdu lykilinn í "API key" og ýttu á "Save key".
+3. Skrifaðu spurninguna á íslensku eða ensku og ýttu á "Ask".
+4. Ýttu á tölurnar í svarinu til að lesa reglurnar sem það byggir á.
+
+- Þetta þarf netið og kostar í hvert sinn. Verðið sést undir svarinu. Fyrsta spurningin er dýrust, næstu kosta mun minna ef innan við klukkutími líður á milli.
+- Spurningin og reglurnar sem Claude les eru sendar til Anthropic.
+- Lykillinn er bara í þínum vafra. Ekki setja hann inn á tölvu sem aðrir nota og ekki senda neinum hann. "Remove key" eyðir honum.
+- Claude getur haft rangt fyrir sér, reglubókin ræður.
+
 Reglur um möpp eru undir "Killzones" og verkefni úr mission packs undir "Missions".
 
 ## Bæta við nýjum reglum eða liði

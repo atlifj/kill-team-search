@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when offline.
-const CACHE = "search-v13";
+const CACHE = "search-v14";
 // Made by "npm run files".
 const FILES = [
   "./",
@@ -8,6 +8,7 @@ const FILES = [
   "/index.json",
   "/manifest.json",
   "/sw.js",
+  "css/ask.css",
   "css/base.css",
   "css/card.css",
   "css/charts.css",
@@ -27,6 +28,9 @@ const FILES = [
   "fonts/source-sans-3-latin-400-normal.woff2",
   "fonts/source-sans-3-latin-600-normal.woff2",
   "js/app.js",
+  "js/core/ask/choose-rules.js",
+  "js/core/ask/read-answer.js",
+  "js/core/ask/request.js",
   "js/core/books/book-id.js",
   "js/core/books/book-info.js",
   "js/core/books/categories.js",
@@ -67,6 +71,7 @@ const FILES = [
   "js/core/shoot/maps.js",
   "js/core/shoot/related.js",
   "js/core/shoot/weapons.js",
+  "js/data/ask.js",
   "js/data/book-store.js",
   "js/data/folder.js",
   "js/data/game-backup.js",
@@ -81,6 +86,7 @@ const FILES = [
   "js/data/settings.js",
   "js/data/start.js",
   "js/data/updates.js",
+  "js/screens/ask/ask-panel.js",
   "js/screens/books/book-list.js",
   "js/screens/books/books-screen.js",
   "js/screens/game/card-window.js",
@@ -119,6 +125,7 @@ const FILES = [
   "js/screens/nerd/points-form.js",
   "js/screens/nerd/report-view.js",
   "js/screens/nerd/units.js",
+  "js/screens/search/ask-box.js",
   "js/screens/search/result-card.js",
   "js/screens/search/search-screen.js",
   "js/screens/search/shoot-box.js",

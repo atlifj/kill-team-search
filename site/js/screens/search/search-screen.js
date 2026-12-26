@@ -6,6 +6,7 @@ import { withoutRepeats } from "../../core/search/updates.js";
 import { library } from "../../data/library.js";
 import { updatesOf } from "../../data/updates.js";
 import { $, el, fill, onPress, pressed, resultCount } from "../../ui/dom.js";
+import { drawAsk, isAsking, toggleAsk } from "./ask-box.js";
 import { resultCard } from "./result-card.js";
 import { drawShoot, isShooting, toggleShoot } from "./shoot-box.js";
 
@@ -30,7 +31,8 @@ function render() {
   const query = $("q").value.trim(), doc = $("doc").value, inScope = search(library.records, { query, doc });
   categoryButtons(query || doc ? inScope : library.records.filter(r => !r.whole));
   drawShoot(doc);
-  const idle = !query && !category && (!doc || isShooting());
+  drawAsk();
+  const idle = !query && !category && (!doc || isShooting() || isAsking());
   let hits = category ? search(library.records, { query, doc, category }) : inScope;
   if (doc && !query) hits = [...hits].sort((a, b) => byOrder(a.category, b.category) || a.page - b.page);
   hits = idle ? [] : withoutRepeats(hits, updatesOf);
@@ -54,7 +56,8 @@ export function refreshSearch() {
   render();
 }
 
-$("allShoot").onclick = () => { toggleShoot(); restart(); };
+$("allShoot").onclick = () => { toggleShoot(); toggleAsk(false); restart(); };
+$("allAsk").onclick = () => { toggleAsk(); toggleShoot(false); restart(); };
 $("search").onsubmit = e => { e.preventDefault(); $("q").blur(); };
 $("q").oninput = $("doc").onchange = () => restart();
 

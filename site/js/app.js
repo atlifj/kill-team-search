@@ -16,7 +16,7 @@ import { $ } from "./ui/dom.js";
 import { applyLook } from "./ui/look.js";
 
 const SCREENS = ["game", "nerd", "all", "books", "settings"];
-const ON_SHOW = { game: showGame, nerd: showNerd, settings: showSettings };
+const ON_SHOW = { game: showGame, nerd: showNerd, all: refreshSearch, settings: showSettings };
 
 function route() {
   const wanted = location.hash.slice(1), screen = SCREENS.includes(wanted) ? wanted : "game";

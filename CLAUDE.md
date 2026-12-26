@@ -11,10 +11,10 @@ Höfundarréttur er hjá Games Workshop: aldrei birta reglutexta eða PDF á opn
 
 ## Uppbygging
 `site/` er öll síðan (hreint HTML/JS, engin byggingarskref). `site/js` skiptist í lög, og hvert lag má bara nota sig sjálft og lögin fyrir ofan í þessum lista:
-- `core/` hreinar reglur, snerta aldrei skjáinn eða geymsluna. `search` leit og leitarmerki, `pdf` les PDF spjald fyrir spjald, `roster` liðsval, `game` teljarar, sár og afritaskrá, `books` nöfn og flokkar bóka, `nerd` skráning, tölfræði og niðurstöður, `shoot` svörin við "Can I shoot?"
+- `core/` hreinar reglur, snerta aldrei skjáinn eða geymsluna. `search` leit og leitarmerki, `pdf` les PDF spjald fyrir spjald, `roster` liðsval, `game` teljarar, sár og afritaskrá, `books` nöfn og flokkar bóka, `nerd` skráning, tölfræði og niðurstöður, `shoot` svörin við "Can I shoot?", `ask` spurningin til Claude og svarið
 - `data/` geymsla í vafranum. Bækur í IndexedDB (`book-store`), leikir, skýrslur og útlit í localStorage
 - `ui/` sameiginlegir hlutar: `dom`, texti reglna, mynd af spjaldi, síðuskoðari, takkar og töflur
-- `screens/` skjáirnir: `game`, `nerd`, `games` (vista, opna, ljúka, afrit), `shoot` (gluggarnir "Can I shoot?", notaðir í leiknum og Search all), `search`, `books`, `settings`
+- `screens/` skjáirnir: `game`, `nerd`, `games` (vista, opna, ljúka, afrit), `shoot` (gluggarnir "Can I shoot?", notaðir í leiknum og Search all), `ask` ("Ask the rules", líka á báðum stöðum), `search`, `books`, `settings`
 - `app.js` ræsir og skiptir um skjá
 
 Önnur mappa: `../KillTeam reglur` eru PDF-skjölin (utan við verkefnið, ekki í git).
@@ -54,6 +54,13 @@ Git er bara á þessari tölvu. Ekki ýta neinu á netið nema notandinn biðji 
 - Hver lína vísar í heiti reglna (`see`), og `related.js` finnur þær í bókum notandans. `"kort|heiti"` er regla í killzone-bók
 - Terrain-reglur úr stóru Core Book eru ekki í PDF-skjölunum (bara Lite og uppfærslur). Þær voru flettar upp á wahapedia.ru: Vantage, Obscured, Volkus, Gallowdark og Bheta-Decima
 - PDF-in segja ekki hvort vopn er fyrir skot eða návígi. `isRanged` í `weapons.js` giskar eftir nafni og reglum
+
+## Ask the rules (gervigreind)
+- `data/ask.js` sendir spurninguna beint úr vafranum til Anthropic með lykli notandans. Enginn þjónn. Líkanið er `MODEL` í `core/ask/request.js`, verðið í `read-answer.js`. Breyta þarf báðum saman
+- Lykillinn er bara í localStorage (`anthropic-key`). Hann má aldrei fara í kóðann, git, afrit eða skjalið sem er sent. Claude Code slær hann aldrei inn
+- Almennar reglur og valin lið fara alltaf með (`choose-rules.js`), svo spurt sé á hvaða máli sem er. Úr öðrum bókum bara reglur með orðum úr spurningunni. Fasti hlutinn geymist í klukkutíma hjá Anthropic (`cache_control`)
+- Hver regla er ein blokk í skjali, svo hver tilvísun (citations) bendir á nákvæmlega eina reglu
+- Prófað með gervisvari. Óprófað með alvöru lykli
 
 ## Mission packs og killzones
 - `core/pdf/mission-pack.js` les þau. Gerð bókar er `Mission pack` eða `Killzone`, flokkar `Missions` og `Killzone rules`. Heitin ráðast af skráarnafni í `book-id.js`

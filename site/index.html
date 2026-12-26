@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/game.css">
 <link rel="stylesheet" href="css/rules.css">
 <link rel="stylesheet" href="css/shoot.css">
+<link rel="stylesheet" href="css/ask.css">
 <link rel="stylesheet" href="css/card.css">
 <link rel="stylesheet" href="css/setup.css">
 <link rel="stylesheet" href="css/small-screen.css">
@@ -55,7 +56,8 @@
     <input id="q" type="search" placeholder="Search every team and document" aria-label="Search every team and document" autocomplete="off" enterkeyhint="search">
     <select id="doc" aria-label="Team or document"></select>
   </form>
-  <div class="row"><button type="button" id="allShoot" class="shoot-button">Can I shoot?</button><button type="button" class="plain" data-help>How to search: + " " | -</button></div>
+  <div class="row"><button type="button" id="allShoot" class="shoot-button">Can I shoot?</button><button type="button" id="allAsk" class="shoot-button">Ask the rules</button><button type="button" class="plain" data-help>How to search: + " " | -</button></div>
+  <section id="askBox" aria-label="Ask the rules" hidden></section>
   <section id="shootBox" aria-label="Can I shoot?" hidden></section>
   <div id="categories" class="tabs" role="group" aria-label="Categories"></div>
   <p id="count" class="count" aria-live="polite"></p>
@@ -90,6 +92,14 @@
     <button>Save</button> <button id="lookReset" type="button" class="plain">Use default</button>
   </form>
   <p id="settingsStatus" role="status"></p>
+  <form id="keyForm">
+    <h3>Ask the rules</h3>
+    <p>Claude can answer questions from your rulebooks. You need your own API key from <a href="https://platform.claude.com/" target="_blank" rel="noopener">Anthropic</a>, and you pay them for each question. Set a spending limit there.</p>
+    <p class="where">The key is only kept in this browser. Anyone who can use this browser could read it, so do not add it on a shared computer. It is not in your backup or in the app you send to friends.</p>
+    <label>API key<input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
+    <button>Save key</button> <button id="keyRemove" type="button" class="plain">Remove key</button>
+    <p id="keyStatus" role="status"></p>
+  </form>
 </main>
 <dialog id="gamesDialog" class="window" aria-labelledby="gamesTitle">
   <div class="group-head"><h2 id="gamesTitle">Games</h2><button type="button" class="plain" data-close>Close</button></div>

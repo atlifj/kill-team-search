@@ -5,7 +5,9 @@ import { withoutRepeats } from "../../core/search/updates.js";
 import { updatesOf } from "../../data/updates.js";
 import { $, button, el, fill, keepFocus, plainButton, pressed, resultCount, where } from "../../ui/dom.js";
 import { recordBody, ruleRow, updatesUnder, whereText } from "../../ui/record.js";
+import { askPanel } from "../ask/ask-panel.js";
 import { shootPanel } from "../shoot/shoot-panel.js";
+import { context } from "./context.js";
 import { SCOPES, recordsIn } from "./rule-scopes.js";
 import { shootTeams } from "./shoot-teams.js";
 import { showPressed } from "./team-panel.js";
@@ -17,7 +19,7 @@ let scope = "game";
 function setScope(id) {
   scope = id;
   view.pinned = null;
-  view.shoot = false;
+  view.tool = "";
   renderRules();
   $("rules").scrollTop = 0;
 }
@@ -54,9 +56,16 @@ const pinnedRule = r => el("section", { className: "pinned", tabIndex: -1 },
   where(whereText(r)), recordBody(r) || el("p", { textContent: `See page ${r.page} in the rulebook.` }),
   updatesUnder(r));
 
+const WHO = { mine: "My team", theirs: "The opponent" };
+const teamsPlaying = () => ["mine", "theirs"].map(context).filter(c => c.doc)
+  .map(({ side, doc }) => ({ id: doc.id, name: doc.name, who: WHO[side] }));
+
 function content(query) {
   if (query) return results(recordsIn(scope), query);
-  if (view.shoot) {
+  if (view.tool === "ask") {
+    return askPanel({ id: "ask", state: view.ask, docs: teamsPlaying(), draw: () => keepFocus(renderRules) });
+  }
+  if (view.tool === "shoot") {
     const change = situation => { view.situation = situation; keepFocus(renderRules); };
     return shootPanel({ id: "shoot", situation: view.situation, teams: shootTeams(), change });
   }
@@ -64,19 +73,20 @@ function content(query) {
   return everything(recordsIn(scope));
 }
 
-function toggleShoot() {
-  view.shoot = !view.shoot;
+function toggleTool(name) {
+  view.tool = view.tool === name ? "" : name;
   view.pinned = null;
   $("ruleSearch").value = "";
   keepFocus(renderRules);
 }
 
 export function renderRules() {
-  const query = $("ruleSearch").value.trim(), isShooting = view.shoot && !query;
-  const shootButton = button("Can I shoot?", toggleShoot,
-    { id: "canIShoot", className: "shoot-button", ...pressed(isShooting) });
-  fill($("ruleScopes"), shootButton, Object.entries(SCOPES).map(([id, { name }]) =>
-    button(name, () => setScope(id), pressed(id === scope && !isShooting))));
+  const query = $("ruleSearch").value.trim(), tool = query ? "" : view.tool;
+  const toolButton = (name, text, id) => button(text, () => toggleTool(name),
+    { id, className: "shoot-button", ...pressed(tool === name) });
+  fill($("ruleScopes"), toolButton("shoot", "Can I shoot?", "canIShoot"),
+    toolButton("ask", "Ask the rules", "askRules"), Object.entries(SCOPES).map(([id, { name }]) =>
+    button(name, () => setScope(id), pressed(id === scope && !tool))));
   showPressed($("ruleScopes"));
   fill($("ruleResults"), view.pinned && pinnedRule(view.pinned), content(query));
 }

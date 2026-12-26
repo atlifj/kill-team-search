@@ -1,0 +1,20 @@
+/* "Ask the rules" */
+.ask { padding: .4rem 0 .2rem; }
+.ask textarea { resize: vertical; }
+.ask .row { margin-bottom: .5rem; }
+.ask .answer p { margin: .4rem 0; overflow-wrap: anywhere; }
+.ask .answer h3 { color: var(--text); font-size: 1.05rem; overflow-wrap: anywhere; }
+.ask .answer .bullet { padding-left: 1rem; text-indent: -.8rem; }
+.ask .answer .bullet::before { content: "• "; }
+.ask-error { font-weight: 600; color: #e88a7d; }
+button.cite {
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  margin: 0 .1rem;
+  padding: 0 .3rem;
+  font-size: .85rem;
+  text-indent: 0;
+  vertical-align: baseline;
+}
+.source { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); }
+.source > b { padding-top: .7rem; color: var(--accent); }
