@@ -114,4 +114,8 @@ Skjalið uppfærist ekki sjálft. Eftir breytingar þarf að keyra `npm run shar
 Undir "Settings" er hægt að breyta nafni og litum appsins. Það gildir bara í þínum vafra.
 
 ## Öryggisafrit af kóðanum
-Kóðinn er geymdur með git á þessari tölvu. Ekkert af því fer á netið.
+Kóðinn er geymdur með git á þessari tölvu og á GitHub: https://github.com/atlifj/kill-team-search
+
+- Verkefnið er lokað, bara þú sérð það.
+- PDF-skjölin, vistaðir leikir og API-lykillinn eru ekki þar. Það þarf að taka sér afrit af möppunni `KillTeam reglur`.
+- Nýjar breytingar fara ekki þangað sjálfkrafa. Keyrðu `git push` eftir að þær eru vistaðar.

@@ -36,7 +36,7 @@ Höfundarréttur er hjá Games Workshop: aldrei birta reglutexta eða PDF á opn
 `tools/serve.js` gefur PDF-möppuna á `/local/`, bara á þessari tölvu, og `data/folder.js` les hana sjálfkrafa. `/local/` er ekki hluti af `site/` og fer aldrei á netið.
 Annars velur notandinn möppu (`chooseFolder`). Vafrinn geymir bendil á hana í IndexedDB og bara ný eða breytt skjöl eru lesin.
 Ef niðurstöður PDF-lesturs breytast þarf að hækka `PARSER_VERSION` í `core/pdf/read-pdf.js`, þá lesa vafrar vistaðar bækur aftur.
-Git er bara á þessari tölvu. Ekki ýta neinu á netið nema notandinn biðji um það.
+Kóðinn er líka á GitHub, í lokuðu verkefni: https://github.com/atlifj/kill-team-search. Ekki ýta (push) þangað nema notandinn biðji um það, og aldrei opna verkefnið án þess að spyrja.
 
 ## Uber nerd
 - Skráningin er `game.log` = `{ id, turn, events }` og vistast með leiknum. Gerðum atburða er lýst í `core/nerd/events.js`
