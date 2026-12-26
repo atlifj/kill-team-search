@@ -1,0 +1,67 @@
+# Leiðbeiningar
+
+## Nota síðuna á eigin tölvu
+1. Opnaðu skipanalínu í þessari möppu og keyrðu `npm start`.
+2. Opnaðu http://localhost:8123 í vafra.
+3. Appið les PDF-skjölin sjálft úr möppunni `KillTeam reglur`. Það tekur um 20 sekúndur í fyrsta sinn í hverjum vafra.
+
+Á síðu sem er komin á netið:
+1. Opnaðu "My rulebooks" og ýttu á "Choose your PDF folder".
+2. Veldu möppuna með PDF-skjölunum og leyfðu vafranum að lesa hana. Appið les öll skjölin, líka í undirmöppum.
+3. Chrome og Edge í tölvu muna möppuna. Ný skjöl lesast þá þegar appið er opnað, eða með "Check folder for new PDFs" ef vafrinn vill leyfi aftur.
+
+Aðrir vafrar muna ekki möppuna, þar þarf að velja hana aftur ef skjöl bætast við. Ef ekki er hægt að velja möppu, notaðu "Add PDF files" og veldu öll skjölin í einu. Skjölin fara aldrei á netið.
+
+## Í leik
+1. Veldu liðið þitt, kallana, búnaðinn og ploys vinstra megin. Ef engin ploys eru valin sjást þau öll.
+2. Gerðu það sama fyrir andstæðinginn, eða veldu "Skip, show all operatives".
+3. Skiptu á milli liða með "My team" og "Opponent" efst til vinstri. Í síma eru takkarnir neðst.
+4. Ýttu á kall til að opna spjaldið hans við hliðina á nöfnunum (í síma fyrir neðan þau). "Card" sýnir sjálft spjaldið úr PDF-skjalinu, ýttu á það til að stækka. "Text" sýnir textann með tenglum í reglurnar.
+5. Leitaðu í almennu reglunum hægra megin. Undirstrikuð orð vinstra megin opna regluna þar.
+
+### Teljarar
+- CP byrjar í 2 hjá báðum liðum.
+- CP og stig (VP) eru stillt með − og +. Staða beggja liða sést alltaf á liðatökkunum.
+- Hver kall sem er valinn í leikinn er með sinn sáramæli. Appið sýnir "Injured" og "Out" sjálft.
+- "Reset" núllstillir teljara beggja liða.
+
+Valið og teljararnir geymast sjálfkrafa, valið líka fyrir hvert lið.
+
+- "Save or open" efst vistar leikinn undir nafni og opnar eða eyðir vistuðum leikjum.
+- "End game" lýkur leiknum og hreinsar bæði liðin. Þar er hægt að vista fyrst.
+- Vistaðir leikir eru bara í þessum vafra. Þeir hverfa ef gögnum síðunnar er eytt.
+
+## Leita
+"Search all" leitar í öllum reglubókum í einu. Sömu merki virka í öllum reglu- og liðaleitum, og "How to search" kennir þau:
+- `charge fight` eða `charge + fight`: bæði orðin
+- `"control range"`: nákvæmlega þessi orð í þessari röð
+- `stun | shock`: annað hvort orðið
+- `smoke -grenade`: án orðsins grenade
+
+## Bæta við nýjum reglum eða liði
+1. Opnaðu "My rulebooks" og veldu "Add PDF files" eða möppu.
+2. Nýtt lið birtist strax í liðavalinu. Nafnið kemur úr skráarheitinu.
+3. Ýttu á "Edit" ef nafnið er rangt eða ef þetta er ekki lið ("Other rules").
+
+## Ný útgáfa af reglubók
+1. Settu nýja PDF-skjalið í `KillTeam reglur` og fjarlægðu það gamla.
+2. Keyrðu `npm run build`.
+3. Endurhladdu síðuna á eigin tölvu. Á öðrum tækjum þarf að setja skjalið í möppuna sem var valin þar, eða bæta því við undir "My rulebooks".
+
+## Senda vini
+1. Keyrðu `npm run share`. Þá verður til skjalið `Kill Team Search.html` með öllu appinu en engum reglum.
+2. Sendu vininum bara það skjal, ekki PDF-skjölin.
+3. Vinurinn vistar það í tölvu og opnar í Chrome eða Edge.
+4. Vinurinn sækir PDF-skjölin á síðu Warhammer Community (hlekkur undir "My rulebooks"), setur þau í eina möppu og velur hana með "Choose your PDF folder".
+
+Skjalið uppfærist ekki sjálft. Eftir breytingar þarf að keyra `npm run share` aftur og senda nýtt. Það þarf að heita sama nafni og vera á sama stað hjá vininum.
+
+## Setja á netið
+1. Búðu til verkefni á supabase.com.
+2. Authentication: búðu til admin notandann (netfang og lykilorð) og slökktu á nýskráningum (sign ups).
+3. SQL Editor: settu netfangið efst í `schema.sql` og keyrðu skrána.
+4. Settu Project URL og publishable lykil í `site/js/config.js`.
+5. Cloudflare: Workers & Pages > Create > Pages > Upload assets. Hlaðu upp möppunni `site`.
+6. Opnaðu síðuna í síma og veldu "Add to Home Screen".
+
+Skref 1 til 4 þarf bara ef þú vilt geta breytt síðunni sem admin á netinu. Leitin virkar án þeirra.

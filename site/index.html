@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15171a">
+<meta name="description" content="Find rules, operatives and ploys for Kill Team, with page numbers.">
+<title>Kill Team Search</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="siteName">Kill Team Search</h1>
+  <div class="game-menu"><button id="savedGames" type="button">Save or open</button><button id="endGame" type="button">End game</button></div>
+  <nav aria-label="Main"><a href="#game">Game</a><a href="#all">Search all</a><a href="#books">My rulebooks</a><a href="#admin">Admin</a></nav>
+</header>
+<div class="stripe"></div>
+<p id="notice" role="status" hidden></p>
+<main id="game" data-show="team">
+  <section id="team" aria-label="Teams">
+    <div class="side-switch" role="group" aria-label="Whose team"><button type="button" data-side="mine"></button><button type="button" data-side="theirs"></button></div>
+    <div id="teamPane"></div>
+  </section>
+  <section id="rules" aria-label="Game rules">
+    <div class="rules-head">
+      <div class="group-head"><h2>Rules</h2><button type="button" class="plain" data-help>How to search</button></div>
+      <input id="ruleSearch" type="search" placeholder="Search the game rules" aria-label="Search the game rules" autocomplete="off">
+      <div id="ruleScopes" class="tabs" role="group" aria-label="Where to search"></div>
+    </div>
+    <div id="ruleResults"></div>
+  </section>
+  <div class="bottom-bar" role="group" aria-label="Show"><button type="button" data-side="mine"></button><button type="button" data-side="theirs"></button><button type="button" data-show="rules"><small>Look up</small><span>Rules</span></button></div>
+</main>
+<main id="all" hidden>
+  <form id="search" role="search">
+    <input id="q" type="search" placeholder="Search every team and document" aria-label="Search every team and document" autocomplete="off" enterkeyhint="search">
+    <select id="doc" aria-label="Team or document"></select>
+  </form>
+  <button type="button" class="plain" data-help>How to search: + " " | -</button>
+  <div id="categories" class="tabs" role="group" aria-label="Categories"></div>
+  <p id="count" class="count" aria-live="polite"></p>
+  <p id="hint" class="where" hidden>Showing names and page numbers. Add your PDFs under My rulebooks to read the rules here.</p>
+  <div id="results"></div>
+</main>
+<main id="books" hidden>
+  <h2>My rulebooks</h2>
+  <h3>Add new rules or teams</h3>
+  <p>A new team appears in the team list as soon as its PDF is added. A newer PDF replaces the old one. Choose the folder with your PDFs and the app reads all of them, also in subfolders. They stay on this device and are never uploaded. Get them from <a href="https://www.warhammer-community.com/en-gb/downloads/kill-team/" target="_blank" rel="noopener">the official download page</a>.</p>
+  <div class="row">
+    <button id="chooseFolder" type="button" hidden>Choose your PDF folder</button>
+    <button id="checkFolder" type="button" hidden>Check folder for new PDFs</button>
+    <label id="folderFallback" class="button">Choose your PDF folder<input id="pdfFolder" type="file" webkitdirectory></label>
+    <label class="button">Add PDF files<input id="pdfFiles" type="file" accept=".pdf,application/pdf" multiple></label>
+  </div>
+  <p id="folderInfo" class="where" hidden></p>
+  <p id="bookStatus" role="status"></p>
+  <h3 id="bookCount"></h3>
+  <ul id="bookList" class="list"></ul>
+</main>
+<main id="admin" hidden>
+  <p id="adminStatus" role="status"></p>
+  <form id="signInForm" hidden>
+    <h2>Sign in</h2>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+  <div id="adminTools" hidden>
+    <form id="themeForm">
+      <h2>Look</h2>
+      <label>Site name<input name="name" required></label>
+      <div class="row colors">
+        <label>Background<input name="bg" type="color"></label><label>Panels<input name="panel" type="color"></label>
+        <label>Text<input name="text" type="color"></label><label>Accent<input name="accent" type="color"></label>
+      </div>
+      <button>Save look</button> <button id="themeReset" type="button" class="plain">Use default</button>
+    </form>
+  </div>
+</main>
+<dialog id="gamesDialog" class="window" aria-labelledby="gamesTitle">
+  <div class="group-head"><h2 id="gamesTitle">Games</h2><button type="button" class="plain" data-close>Close</button></div>
+  <form id="saveForm">
+    <label>Name of this game<input id="saveName" maxlength="80"></label>
+    <div class="row"><button id="saveButton">Save this game</button><button id="saveNew" class="plain">Save as a new game</button></div>
+  </form>
+  <p id="gameStatus" role="status"></p>
+  <h3>Saved games</h3>
+  <ul id="gameList" class="list"></ul>
+</dialog>
+<dialog id="endDialog" class="window" aria-labelledby="endTitle">
+  <form id="endForm">
+    <h2 id="endTitle">End this game?</h2>
+    <p id="endScore"></p>
+    <p>Both teams are cleared so you can set up new ones. Your last choices for each team are remembered.</p>
+    <label id="endNameLabel">Name of this game<input id="endName" maxlength="80"></label>
+    <p id="endStatus" role="status"></p>
+    <div class="row"><button id="saveAndEnd">Save and end</button><button id="justEnd" type="button">End without saving</button><button type="button" class="plain" data-close>Keep playing</button></div>
+  </form>
+</dialog>
+<dialog id="searchHelp" class="window" aria-labelledby="helpTitle">
+  <div class="group-head"><h2 id="helpTitle">How to search</h2><button type="button" class="plain" data-close>Close</button></div>
+  <p>Search all looks through every rulebook at once. The same signs work in every search box. Press an example to try it.</p>
+  <dl class="help">
+    <dt>All the words</dt><dd><button type="button" data-try>charge fight</button><button type="button" data-try>charge + fight</button><p>Finds rules with both words, in any order. A space and + do the same.</p></dd>
+    <dt>Exact words</dt><dd><button type="button" data-try>"control range"</button><p>Quotation marks find these words side by side, in this order. Whole words only.</p></dd>
+    <dt>One or the other</dt><dd><button type="button" data-try>stun | shock</button><p>Finds rules with either word. You can also write OR in capital letters.</p></dd>
+    <dt>Leave out a word</dt><dd><button type="button" data-try>smoke -grenade</button><p>Put - right in front of the word, with no space after it.</p></dd>
+    <dt>Together</dt><dd><button type="button" data-try>"control range" + charge | fight</button><p>| joins only the words on each side of it. This finds “control range” with either charge or fight.</p></dd>
+  </dl>
+  <p>Capital letters and accents do not matter. Numbers such as 5+ can be typed as they are printed: <button type="button" class="plain" data-try>lethal 5+</button></p>
+</dialog>
+<dialog id="viewer" aria-label="Rulebook page">
+  <div class="bar"><button id="prev">Previous</button><span id="pageNumber" aria-live="polite"></span><button id="next">Next</button><button id="closeViewer">Close</button></div>
+  <canvas id="page"></canvas>
+</dialog>
+<footer><p>Unofficial fan tool. Not affiliated with Games Workshop.</p></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

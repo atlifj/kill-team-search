@@ -1,0 +1,5 @@
+node_modules/
+*.pdf
+*.zip
+Kill Team Search.html
+.claude/settings.local.json

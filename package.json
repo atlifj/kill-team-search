@@ -1,0 +1,1 @@
+{"name":"leitarvel","private":true,"type":"module","scripts":{"start":"node tools/serve.js","build":"node tools/build-index.js","share":"node tools/build-single.js","test":"node --test test/*.test.js"},"devDependencies":{"@fontsource/saira-condensed":"^6.0.0","@fontsource/source-sans-3":"^6.0.0","pdfjs-dist":"4.10.38"}}
