@@ -85,8 +85,10 @@ test("strong and weak sides are found over many games", () => {
   assert.match(weak.join("\n"), /Turning point 4: 0 damage per game, opponent 4\.5/);
   assert.match(weak.join("\n"), /Taking out operatives: 0 per game, opponent 0\.5/);
   assert.deepEqual(best, ["Boss: 10 damage"]);
-  assert.match(advice.join("\n"), /Nothing is written down for: Medic.*\n.*lost: Boss, 1 in 2 games.*\n.*Grunt with 11/);
-  assert.deepEqual(operativeTable(all, "mine").map(o => [o.op, o.games, o.idle]), [["Boss", 2, 0], ["Medic", 2, 2]]);
+  assert.match(advice[0], /Nothing is written down for: Medic/);
+  assert.match(advice.slice(1).join("\n"), /lost: Boss, 1 in 2 games.*\n.*Grunt with 11/);
+  assert.deepEqual(operativeTable(all, "mine").map(o => [o.op, o.games, o.idle]),
+    [["Boss", 2, 0], ["Medic", 2, 2]]);
   const single = findings([statsOf(report([attack({ damage: 6 })]))]);
   assert.deepEqual(single.strong, ["Turning point 1: 6 damage, opponent 0"]);
   assert.doesNotThrow(() => findings([statsOf(report([]))]));
