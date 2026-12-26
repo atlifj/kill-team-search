@@ -144,6 +144,8 @@ function play({ side, data, doc, operatives, chosen, card, roster }) {
   const shownCard = list.find(o => keyOf(o) === openCard[side]);
   const nameOf = o => [el("span", { className: "name" }, highlight(o.op, query), o.nr > 0 && ` ${o.nr}`, o.variant && el("small", { textContent: `with ${o.variant}` }))];
   const operative = o => { const r = card(o.op), key = keyOf(o), w = wounds(o); return el("div", { className: `unit ${w?.state || ""}` }, el("button", { type: "button", id: key, className: "operative", ariaExpanded: String(o === shownCard), onclick: () => toggleCard(key) }, nameOf(o), shownCard ? w && el("span", { className: "left", textContent: `${w.left}/${w.max}` }) : r?.text && statLine(readOperative(r.text).stats.filter(s => !w || s[0] !== "Wounds"))), !shownCard && woundSteps(o)); };
+  // The rows share the height of the panel, so the whole team can be seen at once.
+  const units = all => { const box = el("div", { className: "units" }, all.map(operative)); box.style.setProperty("--rows", all.length + (picked ? 0 : 1)); return box; };
   const cardWindow = o => {
     const r = card(o.op), key = keyOf(o), text = r?.text || "", hasPicture = !!(r?.areas && r.local), picture = hasPicture && game.cardView === "picture" && !query, off = offOf(o);
     const views = hasPicture && !query && el("div", { className: "tabs views", role: "group", ariaLabel: "Show as" }, [["picture", "Card"], ["text", "Text"]].map(([id, name]) => el("button", { type: "button", ariaPressed: String(game.cardView === id), textContent: name, onclick: () => { game.cardView = id; save(); } })));
@@ -157,7 +159,7 @@ function play({ side, data, doc, operatives, chosen, card, roster }) {
   const rows = (records, none = "Nothing here.") => records.length ? records.map(r => ruleRow(r, query, false, r.of)) : el("p", { className: "where", textContent: none });
   const tokens = ofTeam(doc.id, "Markers and tokens");
   const content = {
-    operatives: () => withCard([!picked && el("p", { className: "notice" }, "Showing every operative. ", el("button", { type: "button", className: "plain", textContent: "Choose who is playing", onclick: () => go("operatives") })), list.map(operative)]),
+    operatives: () => withCard([!picked && el("p", { className: "notice" }, "Showing every operative. ", el("button", { type: "button", className: "plain", textContent: "Choose who is playing", onclick: () => go("operatives") })), units(list)]),
     rules: () => rows(ofTeam(doc.id, "Faction rules")),
     ploys: () => [!data.ploys.length && el("p", { className: "where", textContent: "Showing every ploy, because none are chosen." }), PLOYS.map(name => [el("h3", { textContent: name }), rows(ploys(name), "None chosen.")]), el("button", { type: "button", textContent: data.ploys.length ? "Change ploys" : "Choose ploys", onclick: () => go("ploys") })],
     equipment: () => [rows(equipment, "No equipment chosen."), el("button", { type: "button", textContent: "Change equipment", onclick: () => go("equipment") })],
@@ -177,8 +179,8 @@ function play({ side, data, doc, operatives, chosen, card, roster }) {
   };
   const input = el("input", { id: "teamSearch", type: "search", placeholder: `Search ${doc.name}`, ariaLabel: `Search ${doc.name}`, value: teamQuery, oninput: e => { teamQuery = e.target.value; const at = e.target.selectionStart; renderTeam(); const next = $("teamSearch"); next.focus(); next.setSelectionRange(at, at); } });
   fill();
-  return [el("div", { className: "team-head" }, el("div", { className: "team-title" }, el("div", {}, el("h2", { textContent: doc.name }), doc.roster?.archetypes && el("small", { className: "where", textContent: doc.roster.archetypes.toLowerCase().replace(/(^|[ ,])\p{L}/gu, m => m.toUpperCase()) })), el("button", { type: "button", className: "plain", textContent: "Edit team", onclick: () => go("operatives") })),
-    scoreBar(side, data), input, tabs), body];
+  return [el("div", { className: "team-head" }, el("div", { className: "team-title" }, el("div", {}, el("h2", { textContent: doc.name }), doc.roster?.archetypes && el("small", { className: "where", textContent: "Objectives / secret missions: " + doc.roster.archetypes.toLowerCase().replace(/(^|[ ,])\p{L}/gu, m => m.toUpperCase()) })), el("button", { type: "button", className: "plain", textContent: "Edit team", onclick: () => go("operatives") })),
+    el("div", { className: "team-tools" }, scoreBar(side, data), input), tabs), body];
 }
 
 // Keeps the chosen button in view when the row of buttons is wider than the screen.

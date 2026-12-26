@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when offline.
-const CACHE = "search-v8";
+const CACHE = "search-v9";
 const FILES = ["./", "style.css", "index.json", "manifest.json", "icon.svg", "vendor/pdf.min.mjs", "vendor/pdf.worker.min.mjs",
   ...["app", "admin", "backend", "config", "data", "game-state", "game-view", "games", "library", "parser", "pdf", "roster", "search-view", "store", "ui"].map(f => `js/${f}.js`),
   ...["saira-condensed-latin-700", "source-sans-3-latin-400", "source-sans-3-latin-600"].map(f => `fonts/${f}-normal.woff2`)];
