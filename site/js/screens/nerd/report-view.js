@@ -5,12 +5,12 @@ import { TURNS } from "../../core/nerd/events.js";
 import { didSomething, worth } from "../../core/nerd/operatives.js";
 import { OPS } from "../../core/nerd/scoring.js";
 import { perAttack, percent, round, statsOf } from "../../core/nerd/stats.js";
+import { nameIn } from "../../data/units.js";
 import { el, where } from "../../ui/dom.js";
 import { foldOut } from "../../ui/fold-out.js";
 import { table } from "../../ui/table.js";
 import { reportCharts } from "./charts.js";
 import { findingsView } from "./findings-view.js";
-import { nameIn } from "./units.js";
 
 const TOTALS = [
   ["Damage done", t => t.damage], ["Operatives taken out", t => t.kills], ["Attacks", t => t.attacks],

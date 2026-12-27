@@ -1,11 +1,11 @@
 // "Points": which op or objective gave points, and how many.
 import { CRIT_OPS, MARKERS, OPS, SCORES, TAC_OPS, primaryBonus, scoredIn } from "../../core/nerd/scoring.js";
 import { game } from "../../data/game-store.js";
+import { killsOf } from "../../data/units.js";
 import { choices } from "../../ui/choices.js";
 import { el, where } from "../../ui/dom.js";
 import { change, draft, store } from "./draft.js";
 import { number, numbers, saveButton, unitChoice } from "./form-parts.js";
-import { killsOf } from "./units.js";
 
 const NAMES = { capture: MARKERS, objective: CRIT_OPS, secret: TAC_OPS };
 const QUESTIONS = { capture: "Which objective?", objective: "Which crit op?", secret: "Which tac op?" };

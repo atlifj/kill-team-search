@@ -1,11 +1,12 @@
 // What each tab of a team shows during the game.
 import { PLOYS } from "../../core/books/categories.js";
+import { isChosenPloy, isPicked, ofTeam, universalEquipment } from "../../data/teams.js";
+import { unitsOf } from "../../data/units.js";
 import { button, el, plainButton, where } from "../../ui/dom.js";
 import { pageButton } from "../../ui/page-viewer.js";
 import { recordBody, ruleRow, seePage } from "../../ui/record.js";
 import { withCard } from "./card-window.js";
-import { isChosenPloy, isPicked, ofTeam, universalEquipment } from "./context.js";
-import { unitList, unitRow, unitsOf } from "./units.js";
+import { unitList, unitRow } from "./unit-rows.js";
 import { goTo, view } from "./view.js";
 
 export const TABS = {

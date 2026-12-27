@@ -1,8 +1,8 @@
 // Turns a Kill Team PDF into searchable entries. Used by the browser and by tools/build-index.js.
 // The PDFs are laid out as printed cards, so entries are read card by card, not page by page.
 import { describeFile, docId, titleCase } from "../books/book-id.js";
-import { itemsAsText, selectionItems } from "../roster/selection-items.js";
 import { readRoster } from "../roster/read-roster.js";
+import { itemsAsText, selectionItems } from "../roster/selection-items.js";
 import { textOf, toLines } from "./lines.js";
 import { readPage } from "./read-page.js";
 

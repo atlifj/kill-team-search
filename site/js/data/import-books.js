@@ -1,6 +1,6 @@
 // Adds PDFs to the library. say() shows the player how it goes.
-import { booksText, contentOf, docLabel, isTeam, operativesIn } from "../core/books/book-info.js";
 import { describeFile, docId, fileNameOf } from "../core/books/book-id.js";
+import { booksText, contentOf, docLabel, isTeam, operativesIn } from "../core/books/book-info.js";
 import { pickNew } from "../core/books/new-files.js";
 import { PARSER_VERSION } from "../core/pdf/read-pdf.js";
 import { getFile } from "./book-store.js";

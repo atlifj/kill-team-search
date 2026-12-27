@@ -2,12 +2,12 @@
 import { byOrder } from "../../core/books/categories.js";
 import { search } from "../../core/search/search.js";
 import { withoutRepeats } from "../../core/search/updates.js";
+import { context } from "../../data/teams.js";
 import { updatesOf } from "../../data/updates.js";
 import { $, button, el, fill, keepFocus, plainButton, pressed, resultCount, where } from "../../ui/dom.js";
 import { recordBody, ruleRow, updatesUnder, whereText } from "../../ui/record.js";
-import { askPanel } from "../ask/ask-panel.js";
-import { shootPanel } from "../shoot/shoot-panel.js";
-import { context } from "./context.js";
+import { askPanel } from "../../panels/ask-panel.js";
+import { shootPanel } from "../../panels/shoot-panel.js";
 import { SCOPES, recordsIn } from "./rule-scopes.js";
 import { shootTeams } from "./shoot-teams.js";
 import { showPressed } from "./team-panel.js";

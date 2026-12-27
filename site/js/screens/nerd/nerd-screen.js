@@ -1,15 +1,13 @@
 // "Uber nerd": writes down who does what, and makes reports from it.
-import { game } from "../../data/game-store.js";
+import { currentReport } from "../../data/current-report.js";
 import { hasLog } from "../../data/nerd-log.js";
-import { findReport, keepReport } from "../../data/reports.js";
+import { findReport } from "../../data/reports.js";
 import { choices, optionsOf } from "../../ui/choices.js";
 import { $, el, fill, keepFocus, plainButton, where } from "../../ui/dom.js";
-import { suggestedName } from "../games/game-names.js";
 import { compareTab, deleteButton } from "./compare-tab.js";
 import { forgetDraft, onDraftChange } from "./draft.js";
 import { logTab } from "./log-tab.js";
 import { reportView } from "./report-view.js";
-import { currentReport } from "./units.js";
 
 const TABS = { log: "Write down", report: "This game", compare: "Compare games" };
 let isNerd = false, tab = "log", openId = null; // openId: the old report that is shown
@@ -21,7 +19,7 @@ function savedReport(report) {
 }
 const CONTENT = {
   log: logTab,
-  report: () => (hasLog() ? reportView(currentReport(suggestedName()))
+  report: () => (hasLog() ? reportView(currentReport())
     : where("Nothing is written down in this game yet. The report grows as you write.")),
   compare: () => {
     const report = findReport(openId);
@@ -60,12 +58,7 @@ export function showNerd() {
 $("nerdYes").onclick = () => { isNerd = true; $("nerdDialog").close(); showNerd(); };
 $("nerdDialog").onclose = () => { if (!isNerd && location.hash === "#nerd") location.hash = "game"; };
 
-// When a game ends. Returns the id of the report, or null when nothing was written down.
-export function finishReport() {
-  if (!hasLog()) return null;
-  keepReport(currentReport(suggestedName()));
-  return game.log.id;
-}
+// The report of a game that just ended.
 export function showFinished(id) {
   isNerd = true;
   openReport(id);

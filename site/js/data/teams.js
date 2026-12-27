@@ -1,8 +1,8 @@
-// Everything the screen needs to know about one side.
-import { checkRoster } from "../../core/roster/check-roster.js";
-import { chosenOperatives, rosterOf } from "../../core/roster/chosen.js";
-import { game } from "../../data/game-store.js";
-import { library } from "../../data/library.js";
+// Everything there is to know about one side: its team, its cards and what was chosen.
+import { checkRoster } from "../core/roster/check-roster.js";
+import { chosenOperatives, rosterOf } from "../core/roster/chosen.js";
+import { game } from "./game-store.js";
+import { library } from "./library.js";
 
 export const ofTeam = (doc, category) => library.records.filter(r => r.docId === doc && r.category === category);
 export const universalEquipment = () => library.records.filter(r => r.category === "Universal equipment");

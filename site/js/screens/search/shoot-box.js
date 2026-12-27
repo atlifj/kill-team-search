@@ -4,7 +4,7 @@ import { emptySituation } from "../../core/shoot/boxes.js";
 import { weaponsOf } from "../../core/shoot/weapons.js";
 import { library } from "../../data/library.js";
 import { $, fill, keepFocus } from "../../ui/dom.js";
-import { shootPanel } from "../shoot/shoot-panel.js";
+import { shootPanel } from "../../panels/shoot-panel.js";
 
 const RULES = ["Abilities", "Actions", "Faction rules", "Strategy ploys", "Firefight ploys", "Faction equipment"];
 let open = false, situation = emptySituation();

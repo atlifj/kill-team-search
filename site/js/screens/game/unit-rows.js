@@ -1,33 +1,13 @@
-// The operatives in the game: a row for each, with its wounds.
-import { readOperative, weaponsLeftOut, woundState, woundsOf } from "../../core/game/operative-text.js";
-import { eachOperative } from "../../core/roster/chosen.js";
+// Draws a row for each operative in the game, with its wounds.
+import { readOperative } from "../../core/game/operative-text.js";
 import { $, el } from "../../ui/dom.js";
 import { statLine } from "../../ui/rule-text.js";
 import { stepper } from "../../ui/stepper.js";
 import { highlight } from "../../ui/terms.js";
-import { isPicked } from "./context.js";
 import { redraw, save, view } from "./view.js";
 
 const SMALL = "(max-width: 52rem)";
 const STATE_NAMES = { out: "Out", injured: "Injured" };
-
-// One operative on the table: its card (r), the weapons it left at home (off) and its wounds.
-function makeUnit(c, o, counted) {
-  const r = c.card(o.op), off = o.off.length ? o.off : weaponsLeftOut(r?.text, o.variant);
-  const max = counted && woundsOf(r?.text);
-  const left = Math.max(0, max - (c.data.damage[o.id] || 0));
-  return {
-    ...o, r, off, key: `${c.side}|${o.op}|${o.variant || ""}|${off}|${o.nr || ""}`,
-    wounds: max ? { max, left, state: woundState(left, max) } : null,
-  };
-}
-
-// Wounds are only counted when the player has said who is playing.
-export function unitsOf(c) {
-  const picked = isPicked(c);
-  const list = picked ? eachOperative(c.chosen) : c.operatives.map(o => ({ op: o.title, off: [], count: 1 }));
-  return list.map(o => makeUnit(c, o, picked));
-}
 
 export const unitName = (unit, query) => el("span", { className: "name" },
   highlight(unit.op, query), unit.nr > 0 && ` ${unit.nr}`,

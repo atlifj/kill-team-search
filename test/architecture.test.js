@@ -6,7 +6,7 @@ import path from "node:path";
 import { siteFiles } from "../tools/list-files.js";
 
 const MAX_LINES = 300, MAX_WIDTH = 120;
-const LAYERS = ["core", "data", "ui", "screens", "app.js"]; // each may only use itself and those before it
+const LAYERS = ["core", "data", "ui", "panels", "screens", "app.js"]; // each may only use itself and those before it
 const read = file => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const inFolder = folder => fs.readdirSync(folder).map(f => `${folder}/${f}`).filter(f => f.endsWith(".js"));
 
@@ -24,10 +24,18 @@ test("no file is too long and no line is too wide", () => {
     lines.forEach((line, i) => assert.ok(line.length <= MAX_WIDTH, `${file}:${i + 1} is ${line.length} wide`));
   }
 });
-test("imports only go down: screens, ui, data, core", () => {
+test("imports only go down: screens, panels, ui, data, core", () => {
   for (const name of scripts) for (const used of importsOf(name).filter(f => f.startsWith("js/"))) {
     assert.ok(scripts.includes(used), `${name} uses ${used}, which does not exist`);
     assert.ok(layerOf(used) <= layerOf(name), `${name} may not use ${used}`);
+  }
+});
+test("a screen never uses another screen", () => {
+  const folderOf = name => path.posix.dirname(name);
+  for (const name of scripts.filter(f => f.startsWith("js/screens/"))) {
+    for (const used of importsOf(name).filter(f => f.startsWith("js/screens/"))) {
+      assert.equal(folderOf(used), folderOf(name), `${name} may not use ${used}`);
+    }
   }
 });
 test("core never touches the screen or the storage", () => {

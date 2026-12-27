@@ -2,9 +2,9 @@
 import { PLOYS } from "../../core/books/categories.js";
 import { otherSide } from "../../core/game/side.js";
 import { ACTIONS, ORDERS } from "../../core/nerd/events.js";
+import { ofTeam } from "../../data/teams.js";
 import { choices, optionsOf } from "../../ui/choices.js";
 import { where } from "../../ui/dom.js";
-import { ofTeam } from "../game/context.js";
 import { change, commandPoints, draft, store } from "./draft.js";
 import { number, numbers, saveButton, unitChoice } from "./form-parts.js";
 

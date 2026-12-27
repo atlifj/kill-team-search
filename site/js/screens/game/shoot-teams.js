@@ -1,8 +1,8 @@
 // What "Can I shoot?" needs to know about the two teams in the game.
 import { weaponsOf } from "../../core/shoot/weapons.js";
 import { library } from "../../data/library.js";
-import { context, isChosenPloy, isPicked } from "./context.js";
-import { unitsOf } from "./units.js";
+import { context, isChosenPloy, isPicked } from "../../data/teams.js";
+import { unitsOf } from "../../data/units.js";
 
 const ALWAYS = ["Abilities", "Actions", "Faction rules"], PLOYS = ["Strategy ploys", "Firefight ploys"];
 

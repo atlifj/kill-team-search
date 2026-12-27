@@ -1,9 +1,27 @@
-// The operatives of both teams, as the log and the reports need them.
-import { countKills, countsForKillOp } from "../../core/nerd/kill-op.js";
-import { otherSide } from "../../core/game/side.js";
-import { game } from "../../data/game-store.js";
-import { context, isPicked, ofTeam } from "../game/context.js";
-import { unitsOf } from "../game/units.js";
+// The operatives of both teams in the open game: their cards, their wounds and who is out.
+import { weaponsLeftOut, woundState, woundsOf } from "../core/game/operative-text.js";
+import { otherSide } from "../core/game/side.js";
+import { countKills, countsForKillOp } from "../core/nerd/kill-op.js";
+import { eachOperative } from "../core/roster/chosen.js";
+import { context, isPicked, ofTeam } from "./teams.js";
+
+// One operative on the table: its card (r), the weapons it left at home (off) and its wounds.
+function makeUnit(c, o, counted) {
+  const r = c.card(o.op), off = o.off.length ? o.off : weaponsLeftOut(r?.text, o.variant);
+  const max = counted && woundsOf(r?.text);
+  const left = Math.max(0, max - (c.data.damage[o.id] || 0));
+  return {
+    ...o, r, off, key: `${c.side}|${o.op}|${o.variant || ""}|${off}|${o.nr || ""}`,
+    wounds: max ? { max, left, state: woundState(left, max) } : null,
+  };
+}
+
+// Wounds are only counted when the player has said who is playing.
+export function unitsOf(c) {
+  const picked = isPicked(c);
+  const list = picked ? eachOperative(c.chosen) : c.operatives.map(o => ({ op: o.title, off: [], count: 1 }));
+  return list.map(o => makeUnit(c, o, picked));
+}
 
 const nameOf = ({ op, nr, variant }) => `${op}${nr ? ` ${nr}` : ""}${variant ? ` (${variant})` : ""}`;
 
@@ -27,17 +45,4 @@ export const nameIn = units => id => units.find(u => u.id === id)?.name || Strin
 export function currentNames() {
   const names = { mine: nameIn(team("mine").units), theirs: nameIn(team("theirs").units) };
   return (side, id) => names[side](id);
-}
-
-// The report of the game that is open now.
-export function currentReport(name) {
-  const side = key => {
-    const { doc, name: teamName = "No team", units } = team(key);
-    const unit = u => ({
-      id: u.id, op: u.op, name: u.name, wounds: u.wounds?.max || 0, left: u.wounds?.left ?? null,
-    });
-    return { doc, name: teamName, vp: game[key].vp, units: units.map(unit) };
-  };
-  const { id, events } = structuredClone(game.log);
-  return { id, name, date: new Date().toISOString(), mine: side("mine"), theirs: side("theirs"), events };
 }

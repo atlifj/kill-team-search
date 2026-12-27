@@ -1,7 +1,7 @@
 // "Ask the rules": a question in plain words, an answer from Claude and the rules it is built on.
-import { askRules, hasKey } from "../../data/ask.js";
-import { button, el, plainButton, where } from "../../ui/dom.js";
-import { ruleRow, whereText } from "../../ui/record.js";
+import { askRules, hasKey } from "../data/ask.js";
+import { button, el, plainButton, where } from "../ui/dom.js";
+import { ruleRow, whereText } from "../ui/record.js";
 
 // One for each place that has the panel. It keeps the question and the answer while the screen is drawn again.
 export const newAsk = () => ({ question: "", asked: "", stop: null, answer: null, error: "" });

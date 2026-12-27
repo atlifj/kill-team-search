@@ -2,7 +2,7 @@
 import { docLabel, isTeam } from "../../core/books/book-info.js";
 import { library } from "../../data/library.js";
 import { $, fill, keepFocus } from "../../ui/dom.js";
-import { askPanel, newAsk } from "../ask/ask-panel.js";
+import { askPanel, newAsk } from "../../panels/ask-panel.js";
 
 const state = newAsk();
 let open = false;

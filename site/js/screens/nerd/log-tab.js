@@ -4,13 +4,13 @@ import { eventText } from "../../core/nerd/event-text.js";
 import { TURNS } from "../../core/nerd/events.js";
 import { game } from "../../data/game-store.js";
 import { removeEvent, setTurn } from "../../data/nerd-log.js";
+import { currentNames, team } from "../../data/units.js";
 import { choices } from "../../ui/choices.js";
 import { button, el, plainButton, where } from "../../ui/dom.js";
 import { attackForm } from "./attack-form.js";
 import { change, draft, restart } from "./draft.js";
 import { activationForm, ployForm } from "./other-forms.js";
 import { pointsForm } from "./points-form.js";
-import { currentNames, team } from "./units.js";
 
 const KINDS = {
   attack: { text: "Attack", form: attackForm },

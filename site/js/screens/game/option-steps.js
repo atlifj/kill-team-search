@@ -1,9 +1,9 @@
 // Steps 3 and 4: equipment and ploys.
 import { PLOYS } from "../../core/books/categories.js";
 import { hasExtraEquipment, maxEquipment } from "../../core/game/equipment.js";
+import { ofTeam, universalEquipment } from "../../data/teams.js";
 import { el } from "../../ui/dom.js";
 import { counter } from "../../ui/stepper.js";
-import { ofTeam, universalEquipment } from "./context.js";
 import { optionRow } from "./option-row.js";
 
 const section = (title, rows) => el("section", { className: "group" }, el("h3", { textContent: title }), rows);

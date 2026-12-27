@@ -1,9 +1,9 @@
 // Command points, victory points and how many opponents are out.
 import { resetScore } from "../../data/game-store.js";
 import { hasLog } from "../../data/nerd-log.js";
+import { killsOf } from "../../data/units.js";
 import { el, plainButton } from "../../ui/dom.js";
 import { stepper } from "../../ui/stepper.js";
-import { killsOf } from "../nerd/units.js";
 import { redraw, save } from "./view.js";
 
 const points = (side, data, key, label) => el("label", {}, key.toUpperCase(), stepper({

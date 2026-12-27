@@ -1,6 +1,6 @@
 // All rules the app knows: the public index and the rulebooks on this device.
-import { buildRecords } from "../core/search/search.js";
 import { docId } from "../core/books/book-id.js";
+import { buildRecords } from "../core/search/search.js";
 import { getFile, removeBook, saveBook } from "./book-store.js";
 import { readFile } from "./pdf.js";
 

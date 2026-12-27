@@ -2,9 +2,9 @@
 import { operativeTable } from "../../core/nerd/operatives.js";
 import { resultOf, round } from "../../core/nerd/stats.js";
 import { byOpponent, missions, progress, winning } from "../../core/nerd/trends.js";
+import { dayText } from "../../data/game-names.js";
 import { button, el, where } from "../../ui/dom.js";
 import { table } from "../../ui/table.js";
-import { dayText } from "../games/game-names.js";
 
 const section = (title, ...body) => [el("h3", { textContent: title }), body];
 const pair = (mine, theirs) => `${round(mine)}\u2060–\u2060${round(theirs)}`; // never split over two lines

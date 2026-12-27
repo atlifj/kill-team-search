@@ -1,11 +1,12 @@
 // The window "End this game?".
+import { finishReport } from "../../data/current-report.js";
+import { hasScore, suggestedName, teamName } from "../../data/game-names.js";
 import { game, newGame } from "../../data/game-store.js";
 import { hasLog } from "../../data/nerd-log.js";
 import { isSaved } from "../../data/saved-games.js";
 import { $ } from "../../ui/dom.js";
-import { resetGameScreen } from "../game/game-screen.js";
-import { finishReport, forgetNerd, showFinished } from "../nerd/nerd-screen.js";
-import { hasScore, suggestedName, teamName, trySave } from "./game-names.js";
+import { replaced } from "./replaced.js";
+import { trySave } from "./try-save.js";
 
 const say = text => { $("endStatus").textContent = text; };
 const score = ({ mine, theirs }) => `${teamName(mine)} ${mine.vp} – ${theirs.vp} ${teamName(theirs)}`;
@@ -29,9 +30,7 @@ function end() {
   }
   $("endDialog").close();
   newGame();
-  forgetNerd();
-  resetGameScreen();
-  if (report) showFinished(report);
+  replaced(report);
 }
 
 $("endGame").onclick = show;

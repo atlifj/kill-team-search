@@ -6,7 +6,7 @@ import { button, el, pressed, where } from "../../ui/dom.js";
 import { pageButton } from "../../ui/page-viewer.js";
 import { seePage } from "../../ui/record.js";
 import { operativeBody, statLine } from "../../ui/rule-text.js";
-import { toggleCard, unitName, woundSteps } from "./units.js";
+import { toggleCard, unitName, woundSteps } from "./unit-rows.js";
 import { save } from "./view.js";
 
 const INJURED = "Injured: 2\" less Move, and Hit is 1 worse.";

@@ -3,11 +3,11 @@ import { TURNS } from "../../core/nerd/events.js";
 import { OPS } from "../../core/nerd/scoring.js";
 import { round } from "../../core/nerd/stats.js";
 import { points, record } from "../../core/nerd/trends.js";
+import { dayText } from "../../data/game-names.js";
 import { choices, optionsOf } from "../../ui/choices.js";
 import { el } from "../../ui/dom.js";
 import { lineChart } from "../../ui/line-chart.js";
 import { pieChart } from "../../ui/pie-chart.js";
-import { dayText } from "../games/game-names.js";
 
 const MEASURES = {
   vp: "Victory points", ...Object.fromEntries(Object.values(OPS).map(({ name, key }) => [key, `${name} VP`])),

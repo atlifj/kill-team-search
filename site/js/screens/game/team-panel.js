@@ -2,9 +2,9 @@
 import { SIDES } from "../../core/game/side.js";
 import { game, hasTeams } from "../../data/game-store.js";
 import { library } from "../../data/library.js";
+import { context } from "../../data/teams.js";
+import { killsOf } from "../../data/units.js";
 import { $, el, fill, keepFocus } from "../../ui/dom.js";
-import { killsOf } from "../nerd/units.js";
-import { context } from "./context.js";
 import { play } from "./play.js";
 import { setup } from "./setup.js";
 

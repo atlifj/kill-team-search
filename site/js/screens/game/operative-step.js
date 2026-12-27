@@ -1,12 +1,12 @@
 // Step 2: who is playing.
 import { weaponsLeftOut } from "../../core/game/operative-text.js";
 import { choiceKey } from "../../core/roster/check-roster.js";
+import { ofTeam } from "../../data/teams.js";
 import { button, el, where } from "../../ui/dom.js";
 import { foldOut } from "../../ui/fold-out.js";
 import { pageButton } from "../../ui/page-viewer.js";
 import { recordBody } from "../../ui/record.js";
 import { counter } from "../../ui/stepper.js";
-import { ofTeam } from "./context.js";
 import { save } from "./view.js";
 import { weaponRows } from "./weapon-choice.js";
 

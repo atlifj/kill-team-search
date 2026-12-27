@@ -2,12 +2,13 @@
 import { PLOYS } from "../../core/books/categories.js";
 import { search } from "../../core/search/search.js";
 import { library } from "../../data/library.js";
+import { isChosenPloy } from "../../data/teams.js";
+import { unitsOf } from "../../data/units.js";
 import { el, resultCount } from "../../ui/dom.js";
 import { ruleRow } from "../../ui/record.js";
 import { withCard } from "./card-window.js";
-import { isChosenPloy } from "./context.js";
 import { chosenEquipment } from "./team-tabs.js";
-import { unitRow, unitsOf } from "./units.js";
+import { unitRow } from "./unit-rows.js";
 import { view } from "./view.js";
 
 const LEFT_OUT = ["Abilities", "Actions", "Team selection"]; // these are part of the operative cards

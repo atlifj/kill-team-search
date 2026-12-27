@@ -1,9 +1,9 @@
 // What the game screen shows right now. Not saved.
 import { emptySituation } from "../../core/shoot/boxes.js";
 import { game, saveGame } from "../../data/game-store.js";
-import { forgetFoldOuts } from "../../ui/fold-out.js";
 import { $ } from "../../ui/dom.js";
-import { newAsk } from "../ask/ask-panel.js";
+import { forgetFoldOuts } from "../../ui/fold-out.js";
+import { newAsk } from "../../panels/ask-panel.js";
 
 // tool: "shoot" when "Can I shoot?" is open, "ask" when "Ask the rules" is. situation: what is chosen in its boxes.
 // openCard: the operative whose card is shown. pinned: the rule shown at the top of the right side.

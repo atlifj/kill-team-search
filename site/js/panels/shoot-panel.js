@@ -1,13 +1,13 @@
 // "Can I shoot?": boxes about the situation on the table, a short answer and the rules behind it.
-import { withoutRepeats } from "../../core/search/updates.js";
-import { canShoot } from "../../core/shoot/answer.js";
-import { BOXES, emptySituation, isEmpty } from "../../core/shoot/boxes.js";
-import { rulesBehind, teamRules } from "../../core/shoot/related.js";
-import { GRENADES, KIND_WEAPONS } from "../../core/shoot/weapons.js";
-import { library } from "../../data/library.js";
-import { updatesOf } from "../../data/updates.js";
-import { el, plainButton, where } from "../../ui/dom.js";
-import { ruleRow } from "../../ui/record.js";
+import { withoutRepeats } from "../core/search/updates.js";
+import { canShoot } from "../core/shoot/answer.js";
+import { BOXES, emptySituation, isEmpty } from "../core/shoot/boxes.js";
+import { rulesBehind, teamRules } from "../core/shoot/related.js";
+import { GRENADES, KIND_WEAPONS } from "../core/shoot/weapons.js";
+import { library } from "../data/library.js";
+import { updatesOf } from "../data/updates.js";
+import { el, plainButton, where } from "../ui/dom.js";
+import { ruleRow } from "../ui/record.js";
 
 const MOST = 8;
 const ANSWERS = { yes: "Yes, you can shoot", no: "No, you cannot shoot", depends: "It depends" };
