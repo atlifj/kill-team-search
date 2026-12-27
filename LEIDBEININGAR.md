@@ -108,9 +108,13 @@ Reglur um möpp eru undir "Killzones" og verkefni úr mission packs undir "Missi
 
 Skjalið uppfærist ekki sjálft. Eftir breytingar þarf að keyra `npm run share` aftur og senda nýtt. Það þarf að heita sama nafni og vera á sama stað hjá vininum.
 
-## Setja á netið
-1. Cloudflare: Workers & Pages > Create > Pages > Upload assets. Hlaðu upp möppunni `site`.
-2. Opnaðu síðuna í síma og veldu "Add to Home Screen".
+## Appið á netinu
+Appið er á https://atlifj.github.io/kill-team-search/ og er opið öllum.
+
+- Í síma: opnaðu síðuna og veldu "Add to Home Screen" í vafranum. Þá er appið eins og önnur öpp.
+- Vefsíðan uppfærist sjálf nokkrum mínútum eftir hvert `git push`, ef öll prófin standast.
+- PDF-skjölin fylgja ekki með. Hver og einn velur sín eigin skjöl undir "My rulebooks".
+- Leikir og stillingar geymast í vafra hvers og eins og flytjast ekki á milli tækja nema með afriti.
 
 ## Nafn og litir
 Undir "Settings" er hægt að breyta nafni og litum appsins. Það gildir bara í þínum vafra.
@@ -118,6 +122,6 @@ Undir "Settings" er hægt að breyta nafni og litum appsins. Það gildir bara �
 ## Öryggisafrit af kóðanum
 Kóðinn er geymdur með git á þessari tölvu og á GitHub: https://github.com/atlifj/kill-team-search
 
-- Verkefnið er lokað, bara þú sérð það.
+- Verkefnið er opið, allir geta séð kóðann. Settu aldrei PDF-skjöl, reglutexta eða lykla þangað.
 - PDF-skjölin, vistaðir leikir og API-lykillinn eru ekki þar. Það þarf að taka sér afrit af möppunni `KillTeam reglur`.
-- Nýjar breytingar fara ekki þangað sjálfkrafa. Keyrðu `git push` eftir að þær eru vistaðar.
+- Nýjar breytingar fara ekki þangað sjálfkrafa. Keyrðu `git push` eftir að þær eru vistaðar. Þá uppfærist vefsíðan líka.

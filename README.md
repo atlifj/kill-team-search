@@ -3,6 +3,8 @@
 A helper for playing Warhammer Kill Team. Both teams are open on the left, and the shared rules can be searched on the
 right. It runs in the browser, on a computer or a phone.
 
+**Open the app: https://atlifj.github.io/kill-team-search/**
+
 Guide in Icelandic: [LEIDBEININGAR.md](LEIDBEININGAR.md)
 
 ![The game screen on a computer](docs/computer.png)
@@ -28,7 +30,13 @@ The rules belong to Games Workshop and are not part of this project. It only hol
 the rules from PDF files that you have yourself. The files never leave your device. The one exception is
 "Ask the rules", which sends the text of the rules that fit the question to Anthropic.
 
-## Start it on your computer
+## Use it
+
+Open the link above, go to "My rulebooks", press "Choose your PDF folder" and choose the folder with your PDF files. If
+your browser cannot choose a folder, press "Add PDF files". The PDF files are free on the
+[official download page](https://www.warhammer-community.com/en-gb/downloads/kill-team/).
+
+## Run it on your own computer
 
 1. Install [Node.js](https://nodejs.org).
 2. Download this project and open a command line in its folder.

@@ -36,7 +36,7 @@ Höfundarréttur er hjá Games Workshop: aldrei birta reglutexta eða PDF á opn
 `tools/serve.js` gefur PDF-möppuna á `/local/`, bara á þessari tölvu, og `data/folder.js` les hana sjálfkrafa. `/local/` er ekki hluti af `site/` og fer aldrei á netið.
 Annars velur notandinn möppu (`chooseFolder`). Vafrinn geymir bendil á hana í IndexedDB og bara ný eða breytt skjöl eru lesin.
 Ef niðurstöður PDF-lesturs breytast þarf að hækka `PARSER_VERSION` í `core/pdf/read-pdf.js`, þá lesa vafrar vistaðar bækur aftur.
-Kóðinn er líka á GitHub, í lokuðu verkefni: https://github.com/atlifj/kill-team-search. Ekki ýta (push) þangað nema notandinn biðji um það, og aldrei opna verkefnið án þess að spyrja.
+Kóðinn er á GitHub, opinn öllum: https://github.com/atlifj/kill-team-search. `.github/workflows/site.yml` setur `site/` á https://atlifj.github.io/kill-team-search/ eftir hvert push. Ekki ýta (push) nema notandinn biðji um það, því þá breytist síðan hjá öllum.
 
 ## Uber nerd
 - Skráningin er `game.log` = `{ id, turn, events }` og vistast með leiknum. Gerðum atburða er lýst í `core/nerd/events.js`
@@ -83,5 +83,5 @@ Kóðinn er líka á GitHub, í lokuðu verkefni: https://github.com/atlifj/kill
 ## Staða
 - Prófað í vafra með öllum 50 liðum í tölvustærð, helstu skjáir í símastærð
 - Prófað: innlestur á 71 PDF, án nets, eldri vistaðir leikir og litir, staka skjalið í Chrome og Edge
-- Óprófað: alvöru sími, hýsing, mappuleyfi vafrans
+- Óprófað: alvöru sími, mappuleyfi vafrans
 - Eftir: Word, vefsíður, OCR

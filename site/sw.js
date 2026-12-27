@@ -1,13 +1,8 @@
 // Newest version when online, saved copy when offline.
-const CACHE = "search-v15";
+const CACHE = "search-v16";
 // Made by "npm run files".
 const FILES = [
   "./",
-  "/icon.svg",
-  "/index.html",
-  "/index.json",
-  "/manifest.json",
-  "/sw.js",
   "css/ask.css",
   "css/base.css",
   "css/card.css",
@@ -27,6 +22,8 @@ const FILES = [
   "fonts/saira-condensed-latin-700-normal.woff2",
   "fonts/source-sans-3-latin-400-normal.woff2",
   "fonts/source-sans-3-latin-600-normal.woff2",
+  "icon.svg",
+  "index.json",
   "js/app.js",
   "js/core/ask/choose-rules.js",
   "js/core/ask/read-answer.js",
@@ -146,6 +143,7 @@ const FILES = [
   "js/ui/svg.js",
   "js/ui/table.js",
   "js/ui/terms.js",
+  "manifest.json",
   "vendor/pdf.min.mjs",
   "vendor/pdf.worker.min.mjs",
 ];
