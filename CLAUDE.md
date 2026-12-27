@@ -72,6 +72,7 @@ Kóðinn er líka á GitHub, í lokuðu verkefni: https://github.com/atlifj/kill
 - Spjald kalls opnast við hlið nafnanna (`.card-window`), aldrei yfir þeim. Sjálfgefið er mynd af spjaldinu, teiknuð úr PDF-skjali notandans í tækinu (`areas` úr `core/pdf`). Myndirnar mega aldrei fara í `site/` eða git
 - Appið varar við en bannar aldrei neitt
 - Teljarar (`cp`, `vp`, `damage`) eru í `core/game/side.js`. CP byrjar í 2. Injured er minna en helmingur sára
+- "Kills" er ekki geymt heldur lesið úr sárum andstæðingsins (`countKills` í `core/nerd/kill-op.js`)
 - Hámark 4 búnaðarkostir, hver einu sinni, er almenn regla sem er ekki í PDF-skjölunum (þar eru bara Lite reglur). Talan er `MAX_EQUIPMENT` í `core/game/equipment.js`
 - Exaction Squad: liðsvalsspjaldið vantar í PDF-ið, þar er valið frjálst. Hand of the Archon: spjald Archsybarite vantar
 - Takmarkanir á ákveðnum vopnum eru bara sýndar sem texti (Full selection rules)

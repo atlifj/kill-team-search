@@ -1,6 +1,9 @@
 /* Counters */
 .score { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin: .4rem 0; }
 .score label { display: flex; align-items: center; gap: .4rem; margin: 0; font-weight: 600; }
+.kills { text-align: center; }
+.kills small { display: block; font-size: .75rem; line-height: 1.1; color: var(--soft); }
+.kills b { font-variant-numeric: tabular-nums; }
 .stepper { display: inline-flex; align-items: center; }
 .stepper button {
   min-width: 2.6rem;
@@ -37,7 +40,7 @@
 .with-card .names .operative .name { overflow-wrap: anywhere; }
 @media (max-width: 52rem) {
   .score { flex-wrap: nowrap; justify-content: space-between; gap: .3rem; }
-  .score label { gap: .3rem; }
+  .score label { flex-direction: column; gap: .1rem; font-size: .85rem; line-height: 1.1; }
   .score .stepper button { min-width: 2.2rem; }
   .score .stepper b { min-width: 1.6rem; padding: 0 .1rem; }
   .score .plain { padding: .3rem 0; }

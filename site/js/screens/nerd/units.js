@@ -1,5 +1,6 @@
 // The operatives of both teams, as the log and the reports need them.
-import { countsForKillOp } from "../../core/nerd/kill-op.js";
+import { countKills, countsForKillOp } from "../../core/nerd/kill-op.js";
+import { otherSide } from "../../core/game/side.js";
 import { game } from "../../data/game-store.js";
 import { context, isPicked, ofTeam } from "../game/context.js";
 import { unitsOf } from "../game/units.js";
@@ -16,6 +17,9 @@ export function team(side) {
   for (const u of units) u.counts = countsForKillOp(u.r?.text, rules, pages.get(u.r?.page));
   return { side, name: c.doc.name, doc: c.doc.id, ready: isPicked(c) && units.length > 0, units, ploys: c.data.ploys };
 }
+
+// How many opponents this side has taken out. Read from the opponent's wounds, so there is nothing to keep in step.
+export const killsOf = side => countKills(team(otherSide(side)).units);
 
 // A log can hold an operative that has since been taken out of the team.
 export const nameIn = units => id => units.find(u => u.id === id)?.name || String(id).split("|")[0];

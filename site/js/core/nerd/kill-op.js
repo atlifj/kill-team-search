@@ -1,4 +1,6 @@
 // Which operatives do not count for the opponent's kill op, read from the rulebooks.
+import { killGrade } from "./scoring.js";
+
 const IGNORED = /ignored for your opponent[’'‘]s kill/i;
 const flat = (text = "") => text.replace(/\s+/g, " ");
 
@@ -12,4 +14,15 @@ export function countsForKillOp(text = "", rules = [], page = "") {
   if (rules.some(r => IGNORED.test(flat(r.text)) && has(r.title))) return false;
   const beside = IGNORED.test(flat(page)) ? [...flat(page).matchAll(/\b([A-Z][a-z]+):/g)].map(m => m[1]) : [];
   return !beside.some(has);
+}
+
+// How many of a team are out of the game, by its units { name, counts, wounds }. ignored: names the rules leave out.
+// null when the wounds are not known, so nothing can be counted.
+export function countKills(units) {
+  if (!units.some(u => u.wounds)) return null;
+  const counted = units.filter(u => u.counts), out = counted.filter(u => u.wounds?.state === "out").length;
+  return {
+    out, started: counted.length, grade: killGrade(counted.length, out),
+    ignored: units.filter(u => !u.counts).map(u => u.name),
+  };
 }

@@ -3,6 +3,7 @@ import { SIDES } from "../../core/game/side.js";
 import { game, hasTeams } from "../../data/game-store.js";
 import { library } from "../../data/library.js";
 import { $, el, fill, keepFocus } from "../../ui/dom.js";
+import { killsOf } from "../nerd/units.js";
 import { context } from "./context.js";
 import { play } from "./play.js";
 import { setup } from "./setup.js";
@@ -12,7 +13,9 @@ const LABELS = { mine: "My team", theirs: "Opponent" };
 function fillSideButton(button, side) {
   const { doc: id, step, cp, vp } = game[side], doc = library.docs.get(id);
   const inBar = Boolean(button.closest(".bottom-bar"));
-  const score = doc && step === "play" ? `${cp} CP · ${vp} VP` : "";
+  const kills = !inBar && killsOf(side);
+  const killText = kills ? ` · ${kills.out} ${kills.out === 1 ? "kill" : "kills"}` : "";
+  const score = doc && step === "play" ? `${cp} CP · ${vp} VP${killText}` : "";
   const label = inBar && score ? score : [LABELS[side], score].filter(Boolean).join(" · ");
   fill(button, el("small", { textContent: label }), el("span", { textContent: doc?.name || "Choose team" }));
   button.ariaPressed = String(game.side === side && (!inBar || $("game").dataset.show === "team"));

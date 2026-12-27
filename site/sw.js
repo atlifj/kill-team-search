@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when offline.
-const CACHE = "search-v14";
+const CACHE = "search-v15";
 // Made by "npm run files".
 const FILES = [
   "./",

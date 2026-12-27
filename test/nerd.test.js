@@ -4,7 +4,7 @@ import { eventText } from "../site/js/core/nerd/event-text.js";
 import { landDamage } from "../site/js/core/nerd/events.js";
 import { findings } from "../site/js/core/nerd/findings.js";
 import { operativeTable } from "../site/js/core/nerd/operatives.js";
-import { countsForKillOp } from "../site/js/core/nerd/kill-op.js";
+import { countKills, countsForKillOp } from "../site/js/core/nerd/kill-op.js";
 import { killGrade, primaryBonus, scoredIn } from "../site/js/core/nerd/scoring.js";
 import { resultOf, statsOf } from "../site/js/core/nerd/stats.js";
 import { byOpponent, missions, points, progress, winning } from "../site/js/core/nerd/trends.js";
@@ -166,4 +166,13 @@ test("operatives that the rules leave out do not count for the kill op", () => {
   const page = "Drone: It is ignored for your opponent’s kill op";
   assert.equal(countsForKillOp("Keywords: MARKER, DRONE\nMore text", [], page), false);
   assert.equal(countsForKillOp("Keywords: MARKER, LEADER", [], page), true);
+});
+
+test("kills are read from the wounds of the opponent", () => {
+  const one = (name, state, counts = true) => ({ name, counts, wounds: { state } });
+  const team = [one("A", "out"), one("B", "injured"), one("C", ""),
+    one("D", "out"), one("E", ""), one("Squig", "out", false)];
+  assert.deepEqual(countKills(team), { out: 2, started: 5, grade: 2, ignored: ["Squig"] });
+  assert.equal(countKills([{ name: "A", counts: true, wounds: null }]), null);
+  assert.equal(countKills([]), null);
 });

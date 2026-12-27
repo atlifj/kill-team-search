@@ -21,7 +21,9 @@ Aðrir vafrar muna ekki möppuna, þar þarf að velja hana aftur ef skjöl bæt
 
 ### Teljarar
 - CP byrjar í 2 hjá báðum liðum.
-- CP og stig (VP) eru stillt með − og +. Staða beggja liða sést alltaf á liðatökkunum.
+- CP og stig (VP) eru stillt með − og +.
+- "Kills" telur sjálft hvað þú hefur drepið marga: kall andstæðingsins sem er kominn í 0 sár er talinn. Velja þarf kallana í liði andstæðingsins fyrst. Kallar sem reglurnar undanskilja (t.d. sumir drónar) teljast ekki.
+- Staða beggja liða sést alltaf á liðatökkunum.
 - Hver kall sem er valinn í leikinn er með sinn sáramæli. Appið sýnir "Injured" og "Out" sjálft.
 - "Reset" núllstillir teljara beggja liða.
 
