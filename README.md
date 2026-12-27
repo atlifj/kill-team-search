@@ -5,6 +5,13 @@ right. It runs in the browser, on a computer or a phone.
 
 Guide in Icelandic: [LEIDBEININGAR.md](LEIDBEININGAR.md)
 
+![The game screen on a computer](docs/computer.png)
+
+<img src="docs/phone.png" alt="The game screen on a phone" width="280">
+<img src="docs/phone-card.png" alt="A card open on a phone" width="280">
+
+The pictures show an example card. In the app you see the cards from your own rulebooks there.
+
 ## What it does
 
 - **Teams**: choose operatives, equipment and ploys. The app warns when a choice breaks the selection rules.
@@ -37,4 +44,21 @@ reads them by itself.
 - Games, settings and the API key are kept only in your browser. "Save or open" can save all games to a file.
 - `npm test` runs the tests.
 
-This is an unofficial fan project. It is not connected to Games Workshop.
+## About this project
+
+I am not a programmer. I made this with a lot of help from AI (Claude), for the Warhammer community. It is free to use,
+change and share.
+
+- This is an unofficial fan project. It is not connected to Games Workshop.
+- There may be mistakes. If the app and the official rules disagree, the official rules are right.
+- It comes as it is, with no promise of support or updates.
+- "Ask the rules" uses your own API key, and you pay for it yourself. AI can give wrong answers.
+- Found a mistake or have an idea? Open an issue here on GitHub.
+
+## Licence
+
+The code has the [MIT licence](LICENSE). The licence covers the code only. Warhammer, Kill Team and the rules belong to
+Games Workshop. Please do not add rule text, cards or PDF files to this project.
+
+The app also uses [PDF.js](licenses/pdfjs-dist.txt) and the fonts [Saira Condensed](licenses/saira-condensed.txt) and
+[Source Sans 3](licenses/source-sans-3.txt), which have their own licences.
