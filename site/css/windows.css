@@ -1,7 +1,4 @@
-/* Games and search help */
-.game-menu { display: flex; gap: .4rem; margin-left: auto; }
-.game-menu button { padding: .2rem .7rem; min-height: 2.3rem; }
-body:not([data-view=game], [data-view=nerd]) .game-menu { display: none; }
+/* Windows: games and search help */
 .window { width: min(94vw, 38rem); padding: 1rem 1.2rem; }
 .window .list { margin-top: .3rem; }
 .list small { display: block; }
@@ -17,8 +14,3 @@ body:not([data-view=game], [data-view=nerd]) .game-menu { display: none; }
 }
 .help dd p { margin: .2rem 0; }
 .window form h2 { margin-top: 0; }
-@media (max-width: 52rem) {
-  header h1 { white-space: nowrap; }
-  .game-menu button { font-size: .85rem; padding: .1rem .5rem; }
-  header { column-gap: .5rem; }
-}

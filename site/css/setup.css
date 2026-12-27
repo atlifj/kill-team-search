@@ -48,9 +48,6 @@ label.pick { cursor: pointer; }
   accent-color: var(--side);
   flex: none;
 }
-.stepper { display: flex; align-items: center; gap: .3rem; }
-.stepper button { width: 2.75rem; padding: 0; font-size: 1.3rem; border-color: var(--line); }
-.stepper output { width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; }
 .always { margin: .3rem 0; padding-left: 1.2rem; }
 .rule.small { border: 0; }
 .rule.small > summary { min-height: 2.2rem; padding: .2rem; }
@@ -79,3 +76,6 @@ label.pick { cursor: pointer; }
 .primary { width: 100%; background: var(--side); border-color: var(--side); color: #000; }
 .primary:hover { background: color-mix(in srgb, var(--side) 85%, #fff); }
 .warning { margin: 0 0 .5rem; color: #f0a090; font-weight: 600; }
+@media (max-width: 52rem) {
+  .steps button { font-size: .85rem; padding: .3rem 0; }
+}

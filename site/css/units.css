@@ -1,5 +1,14 @@
+/* An operative in the game and its wounds */
+.unit { display: flex; align-items: center; gap: .5rem; margin: .4rem 0; background: var(--panel); }
+.unit .operative { flex: 1; min-width: 0; margin: 0; }
+.unit .left { font-variant-numeric: tabular-nums; }
+.unit.out .name { text-decoration: line-through; opacity: .6; }
+.unit .stepper b { min-width: 3.4rem; }
+.wounds { flex: none; text-align: center; padding: .25rem .3rem; }
+.wounds small { display: block; font-size: .75rem; line-height: 1.1; color: var(--soft); }
+.wounds.injured small, .unit.injured .left { color: #f0a090; font-weight: 600; }
+.operative[aria-expanded=true] .left { color: #000 !important; }
 /* The whole team at once */
-.team-title .plain { white-space: nowrap; }
 .team-tools { display: flex; align-items: center; gap: .3rem 1rem; }
 .team-tools input { flex: 1; min-width: 8rem; min-height: 2.4rem; padding: .3rem .7rem; }
 .team-tools .score { flex-wrap: nowrap; flex: none; margin: .3rem 0; }
@@ -33,6 +42,8 @@
   padding: .1rem .5rem;
 }
 @media (max-width: 52rem) {
+  .unit .operative { flex-direction: column; align-items: flex-start; gap: .1rem; }
+  .unit .operative .stats { gap: 1.2rem; }
   .team-tools { flex-wrap: wrap; }
   .team-tools .score { flex: 1 1 100%; }
   .team-tools input { flex: 1 1 100%; }

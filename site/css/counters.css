@@ -1,11 +1,12 @@
-/* Counters */
+/* CP, VP and kills, and the − and + buttons */
 .score { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin: .4rem 0; }
 .score label { display: flex; align-items: center; gap: .4rem; margin: 0; font-weight: 600; }
 .kills { text-align: center; }
 .kills small { display: block; font-size: .75rem; line-height: 1.1; color: var(--soft); }
 .kills b { font-variant-numeric: tabular-nums; }
-.stepper { display: inline-flex; align-items: center; }
+.stepper { display: inline-flex; align-items: center; gap: .3rem; }
 .stepper button {
+  width: 2.75rem;
   min-width: 2.6rem;
   min-height: 2.6rem;
   padding: 0;
@@ -18,33 +19,13 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.unit { display: flex; align-items: center; gap: .5rem; margin: .4rem 0; background: var(--panel); }
-.unit .operative { flex: 1; min-width: 0; margin: 0; }
-.wounds { flex: none; text-align: center; padding-right: .3rem; }
-.wounds small { display: block; font-size: .75rem; line-height: 1.1; color: var(--soft); }
-.wounds.injured small, .unit.injured .left { color: #f0a090; font-weight: 600; }
-.unit .left { font-variant-numeric: tabular-nums; }
-.unit.out .name { text-decoration: line-through; opacity: .6; }
-.operative[aria-expanded=true] .left { color: #000 !important; }
-.card-head .wounds { display: flex; align-items: center; gap: .6rem; padding: 0; }
-.card-head .stepper button { border: 1px solid var(--line); }
-.card-head .views { width: auto; }
-.card-head .warning { width: 100%; margin: 0; }
+.stepper output { width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; }
 #endScore:empty { display: none; }
 #endScore { font-weight: 600; font-size: 1.2rem; }
-.unit .stepper b { min-width: 3.4rem; }
-.wounds { padding: .25rem .3rem; }
-#team .card-head h3 { flex: 1 1 calc(100% - 5rem); }
-.card-head .wounds { margin-left: auto; }
-.with-card .names .operative { flex-direction: column; align-items: flex-start; gap: 0; }
-.with-card .names .operative .name { overflow-wrap: anywhere; }
 @media (max-width: 52rem) {
   .score { flex-wrap: nowrap; justify-content: space-between; gap: .3rem; }
   .score label { flex-direction: column; gap: .1rem; font-size: .85rem; line-height: 1.1; }
   .score .stepper button { min-width: 2.2rem; }
   .score .stepper b { min-width: 1.6rem; padding: 0 .1rem; }
   .score .plain { padding: .3rem 0; }
-  .unit .operative { flex-direction: column; align-items: flex-start; gap: .1rem; }
-  .unit .operative .stats { gap: 1.2rem; }
-  .with-card .names .operative { flex-direction: row; align-items: center; }
 }

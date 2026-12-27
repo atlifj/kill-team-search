@@ -10,10 +10,3 @@
 a.button { text-decoration: none; }
 .welcome { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .8rem 0; }
 .welcome p { flex: 1 1 14rem; margin: 0; }
-@media (max-width: 52rem) {
-  nav { gap: 0; justify-content: space-between; }
-  nav a { padding-inline: .3rem; font-size: .87rem; }
-  nav .wide { display: none; }
-  nav .cap { display: inline-block; }
-  nav .cap::first-letter { text-transform: uppercase; }
-}

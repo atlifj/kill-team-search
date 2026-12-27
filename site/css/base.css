@@ -18,6 +18,8 @@
   font-display: swap;
 }
 :root {
+  color-scheme: dark;
+  scrollbar-color: var(--line) transparent;
   --bg: #15171a;
   --panel: #212529;
   --text: #dcd5c3;

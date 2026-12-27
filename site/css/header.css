@@ -1,0 +1,32 @@
+/* The top of every page: name, buttons for the game and the menu */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem 1.5rem;
+  padding: .5rem 1rem;
+}
+nav { display: flex; gap: .2rem; overflow-x: auto; }
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: .4rem .7rem;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+nav a[aria-current] { border-color: var(--accent); font-weight: 600; }
+.game-menu { display: flex; gap: .4rem; margin-left: auto; }
+.game-menu button { padding: .2rem .7rem; min-height: 2.3rem; }
+body:not([data-view=game], [data-view=nerd]) .game-menu { display: none; }
+@media (max-width: 52rem) {
+  header { padding: .3rem .8rem; column-gap: .5rem; }
+  h1 { font-size: 1.3rem; }
+  header h1 { white-space: nowrap; }
+  .game-menu button { font-size: .85rem; padding: .1rem .5rem; }
+  nav { width: 100%; gap: 0; justify-content: space-between; }
+  nav a { padding: .25rem .3rem; font-size: .87rem; }
+  nav .wide { display: none; }
+  nav .cap { display: inline-block; }
+  nav .cap::first-letter { text-transform: uppercase; }
+}

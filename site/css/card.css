@@ -31,7 +31,7 @@
   background: var(--panel);
   border-bottom: 1px solid var(--line);
 }
-#team .card-head h3 { flex: 1; margin: 0; }
+#team .card-head h3 { flex: 1 1 calc(100% - 5rem); margin: 0; }
 .card-head button { background: none; border: 0; min-width: 2.75rem; padding: 0; }
 .card-head .stats { width: 100%; justify-content: space-between; }
 .card-body { padding: .3rem .8rem .8rem; }
@@ -94,6 +94,22 @@
 .zoom { width: min(98vw, 75rem); }
 .zoom button { float: right; margin-bottom: .4rem; }
 .zoom canvas { clear: both; height: auto; max-height: calc(96dvh - 5rem); object-fit: contain; }
-.card-head .views { width: 100%; margin: 0; padding: 0; }
+.card-head .views { width: auto; margin: 0; padding: 0; }
 .card-head .views button { border-bottom: 3px solid transparent; padding: 0 .6rem; }
 .card-head .views button[aria-pressed=true] { border-color: var(--side); }
+.card-head .warning { width: 100%; margin: 0; }
+.card-head .wounds { display: flex; align-items: center; gap: .6rem; margin-left: auto; padding: 0; }
+.card-head .stepper button { border: 1px solid var(--line); }
+.with-card .names .operative { flex-direction: column; align-items: flex-start; gap: 0; }
+.with-card .names .operative .name { overflow-wrap: anywhere; }
+@media (max-width: 52rem) {
+  .with-card { display: block; }
+  .with-card .names .operative { flex-direction: row; align-items: center; }
+  .card-window {
+    top: auto;
+    bottom: -2rem;
+    max-height: calc(var(--team-h) * .58);
+    margin: .4rem -1rem 0;
+    border-width: 2px 0 0;
+  }
+}

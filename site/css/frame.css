@@ -1,22 +1,5 @@
-/* Frame */
+/* What all pages share */
 :root { --mine: var(--accent); --theirs: #7fb2d0; }
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .2rem 1.5rem;
-  padding: .5rem 1rem;
-}
-nav { display: flex; gap: .2rem; overflow-x: auto; }
-nav a {
-  color: var(--text);
-  text-decoration: none;
-  padding: .4rem .7rem;
-  white-space: nowrap;
-  border-bottom: 3px solid transparent;
-}
-nav a[aria-current] { border-color: var(--accent); font-weight: 600; }
 #all, #books, #settings, #guide, footer { max-width: 46rem; margin: auto; padding: 1rem; }
 #notice { margin: 0; padding: .4rem 1rem; background: var(--panel); }
 .where, footer { color: var(--soft); }

@@ -53,7 +53,7 @@ body[data-view=game] footer { display: none; }
   background: var(--head);
   padding-top: .8rem;
 }
-.team-title .plain { color: var(--side); }
+.team-title .plain { color: var(--side); white-space: nowrap; }
 #team .team-head { top: 3.7rem; }
 .team-title, .group-head {
   display: flex;
@@ -64,3 +64,27 @@ body[data-view=game] footer { display: none; }
 .team-title h2, .group-head h3, .group-head p { margin: 0; }
 #team h3, #rules h3 { margin: 1rem 0 .3rem; font-size: 1.25rem; }
 .group-head h3 { margin: 0 !important; }
+/* Phones: one side at a time */
+@media (max-width: 52rem) {
+  #game { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  #game[data-show=team] #rules, #game[data-show=rules] #team, .side-switch { display: none; }
+  #rules { border: 0; }
+  #team .team-head { top: 0; }
+  #team .team-head:has(+ .team-body .with-card) { position: static; }
+  .bottom-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-bar button { border-bottom: 0; border-top: 4px solid transparent; padding: .35rem .6rem; }
+  .bottom-bar button[aria-pressed=true] {
+    border-top-color: var(--side, var(--accent));
+    background: var(--bg);
+  }
+}
+/* Computers: all the buttons in view */
+@media (min-width: 52.01rem) {
+  #game .tabs { flex-wrap: wrap; overflow: visible; padding-inline: 0; }
+  #game .tabs button { min-height: 2.2rem; padding: .15rem .6rem; }
+}
