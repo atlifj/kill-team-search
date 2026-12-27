@@ -11,20 +11,21 @@ Höfundarréttur er hjá Games Workshop: aldrei birta reglutexta eða PDF á opn
 
 ## Uppbygging
 `site/` er öll síðan (hreint HTML/JS, engin byggingarskref). `site/js` skiptist í lög, og hvert lag má bara nota sig sjálft og lögin fyrir ofan í þessum lista:
-- `core/` hreinar reglur, snerta aldrei skjáinn eða geymsluna. `search` leit og leitarmerki, `pdf` les PDF spjald fyrir spjald, `roster` liðsval, `game` teljarar, sár og afritaskrá, `books` nöfn og flokkar bóka, `nerd` skráning, tölfræði og niðurstöður, `shoot` svörin við "Can I shoot?", `ask` spurningin til Claude og svarið
-- `data/` geymsla í vafranum. Bækur í IndexedDB (`book-store`), leikir, skýrslur og útlit í localStorage
+- `core/` hreinar reglur, snerta aldrei skjáinn eða geymsluna. `search` leit og leitarmerki, `pdf` les PDF spjald fyrir spjald, `roster` liðsval, `game` teljarar, sár og afritaskrá, `books` nöfn og flokkar bóka, `nerd` skráning, tölfræði og niðurstöður, `shoot` svörin við "Can I shoot?" (`target.js` skotmarkið og skjólið, `answer.js` setur svarið saman), `ask` spurningin til Claude og svarið
+- `data/` geymsla í vafranum. Bækur í IndexedDB (`book-store`), leikir, skýrslur og útlit í localStorage. Líka allt um opna leikinn: `teams.js` liðin og hvað var valið, `units.js` kallarnir, sárin og drápin, `current-report.js` skýrslan
 - `ui/` sameiginlegir hlutar: `dom`, texti reglna, mynd af spjaldi, síðuskoðari, takkar og töflur
-- `screens/` skjáirnir: `game`, `nerd`, `games` (vista, opna, ljúka, afrit), `shoot` (gluggarnir "Can I shoot?", notaðir í leiknum og Search all), `ask` ("Ask the rules", líka á báðum stöðum), `search`, `books`, `settings`
-- `app.js` ræsir og skiptir um skjá
+- `panels/` stórir hlutar sem fleiri en einn skjár notar: "Can I shoot?" og "Ask the rules", bæði í leiknum og Search all
+- `screens/` skjáirnir: `game`, `nerd`, `games` (vista, opna, ljúka, afrit), `search`, `books`, `settings`. Skjár má aldrei nota annan skjá
+- `app.js` ræsir, skiptir um skjá og lætur skjáina vita þegar annar leikur er opnaður (`games/replaced.js`)
 - "Help" (`#guide`) og fyrirvarinn (`#about`) eru fastur texti í `index.html`. Fyrirvarinn er líka í `README.md`, breyta þarf báðum saman
 
 Önnur mappa: `../KillTeam reglur` eru PDF-skjölin (utan við verkefnið, ekki í git).
 
 ### Reglur um kóðann (`test/architecture.test.js` passar upp á þær)
-- Hver skrá gerir eitt. Markmið undir 200 línum, hámark 300
+- Hver skrá gerir eitt. Markmið undir 100 línum, hámark 150
 - Engin lína lengri en 120 stafir
 - Innflutningur fer bara niður lögin, engin skrá er ónotuð
-- CSS er í `site/css`, röð skránna í `index.html` skiptir máli
+- CSS er í `site/css`, röð skránna í `index.html` skiptir máli. Símaútlit er neðst í sömu skrá og hluturinn sjálfur
 
 ## Skipanir
 - `npm install` einu sinni

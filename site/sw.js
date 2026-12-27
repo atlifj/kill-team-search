@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when offline.
-const CACHE = "search-v17";
+const CACHE = "search-v18";
 // Made by "npm run files".
 const FILES = [
   "./",
@@ -68,6 +68,7 @@ const FILES = [
   "js/core/shoot/boxes.js",
   "js/core/shoot/maps.js",
   "js/core/shoot/related.js",
+  "js/core/shoot/target.js",
   "js/core/shoot/weapons.js",
   "js/data/ask.js",
   "js/data/book-store.js",
@@ -98,6 +99,7 @@ const FILES = [
   "js/screens/game/option-row.js",
   "js/screens/game/option-steps.js",
   "js/screens/game/play.js",
+  "js/screens/game/rule-lists.js",
   "js/screens/game/rule-scopes.js",
   "js/screens/game/rules-panel.js",
   "js/screens/game/score-bar.js",

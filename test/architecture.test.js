@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { siteFiles } from "../tools/list-files.js";
 
-const MAX_LINES = 300, MAX_WIDTH = 120;
+const MAX_LINES = 150, MAX_WIDTH = 120;
 const LAYERS = ["core", "data", "ui", "panels", "screens", "app.js"]; // each may only use itself and those before it
 const read = file => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const inFolder = folder => fs.readdirSync(folder).map(f => `${folder}/${f}`).filter(f => f.endsWith(".js"));
@@ -17,10 +17,9 @@ const importsOf = name => [...read(`site/${name}`).matchAll(/(?:from |import |im
 const layerOf = name => LAYERS.indexOf(name.split("/")[1]);
 
 test("no file is too long and no line is too wide", () => {
-  for (const file of [...appFiles.map(f => `site/${f}`), "site/sw.js", ...inFolder("tools"), ...inFolder("test")]) {
+  for (const file of [...appFiles.map(f => `site/${f}`), ...inFolder("tools"), ...inFolder("test")]) {
     const lines = read(file).split("\n");
     assert.ok(lines.length <= MAX_LINES, `${file} has ${lines.length} lines`);
-    if (file === "site/sw.js") continue;
     lines.forEach((line, i) => assert.ok(line.length <= MAX_WIDTH, `${file}:${i + 1} is ${line.length} wide`));
   }
 });

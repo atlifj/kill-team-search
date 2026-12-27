@@ -10,7 +10,7 @@ const MOST_FOUND = 15, SHORTEST = 4, COMMON = 0.1; // a word in more than a tent
 
 const wordsOf = text => [...new Set(fold(text).match(/[\p{L}\p{N}]+/gu) || [])].filter(w => w.length >= SHORTEST);
 
-export function findByWords(records, question) {
+function findByWords(records, question) {
   const words = wordsOf(question).map(word => {
     const inside = records.filter(r => r.find.title.includes(word) || r.find.text.includes(word)
       || r.find.context.includes(word));

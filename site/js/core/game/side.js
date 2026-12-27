@@ -1,7 +1,7 @@
 // One player's side of a game: the team, what was chosen, and the counters.
 export const SIDES = ["mine", "theirs"];
 export const otherSide = side => (side === "mine" ? "theirs" : "mine");
-export const START_CP = 2;
+const START_CP = 2;
 
 const startCounters = () => ({ cp: START_CP, vp: 0, damage: {} });
 const emptySide = () => ({
