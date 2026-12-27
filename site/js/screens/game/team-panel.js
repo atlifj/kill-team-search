@@ -48,11 +48,18 @@ function keepPlace(draw) {
 const namesOnly = () => el("p", { className: "notice" }, "Only names and page numbers are shown. ",
   el("a", { href: "#books", textContent: "Choose your PDF folder" }), " to read the rules here.");
 
+// For someone who opens the app for the first time.
+const welcome = () => el("div", { className: "notice welcome" },
+  el("p", {}, "New here? You add your own rulebooks, and the app does the rest. ",
+    el("a", { href: "#about", textContent: "Unofficial fan project" }), "."),
+  el("a", { className: "button", href: "#guide", textContent: "How to use this app" }));
+
 function drawPane() {
   const c = context(game.side);
   if (c.data.doc && !c.doc && library.docs.size) Object.assign(c.data, { doc: "", step: "team" }); // was removed
   const content = c.doc && c.data.step === "play" ? play(c) : c.doc || c.data.step === "team" ? setup(c) : [];
-  fill($("teamPane"), c.doc && !library.books.length && namesOnly(), content);
+  const isNew = !c.doc && library.docs.size > 0 && !library.books.length;
+  fill($("teamPane"), isNew && welcome(), c.doc && !library.books.length && namesOnly(), content);
   measure();
 }
 

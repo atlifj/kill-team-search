@@ -15,16 +15,19 @@ import "./ui/dialogs.js";
 import { $ } from "./ui/dom.js";
 import { applyLook } from "./ui/look.js";
 
-const SCREENS = ["game", "nerd", "all", "books", "settings"];
+const SCREENS = ["game", "nerd", "all", "books", "settings", "guide"];
+const PLACES = { about: "guide" }; // a part of a screen with its own address
 const ON_SHOW = { game: showGame, nerd: showNerd, all: refreshSearch, settings: showSettings };
 
 function route() {
-  const wanted = location.hash.slice(1), screen = SCREENS.includes(wanted) ? wanted : "game";
+  const wanted = location.hash.slice(1), name = PLACES[wanted] || wanted;
+  const screen = SCREENS.includes(name) ? name : "game";
   applyLook(readLook());
   for (const id of SCREENS) $(id).hidden = id !== screen;
   for (const link of document.querySelectorAll("nav a")) link.ariaCurrent = link.hash === `#${screen}` ? "page" : null;
   document.body.dataset.view = screen;
   ON_SHOW[screen]?.();
+  if (PLACES[wanted]) $(wanted).scrollIntoView(); else if (screen === "guide") scrollTo(0, 0);
 }
 
 function notice(text) {

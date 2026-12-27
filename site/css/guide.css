@@ -1,0 +1,19 @@
+/* "Help": how to use the app, and about it */
+#guide { scroll-margin-top: 20rem; } /* keeps the menu in view when the page opens */
+#guide > section { margin-top: 1.8rem; }
+#guide h3 { margin-bottom: .4rem; }
+#guide li { margin: .4rem 0; }
+#guide ol, #guide ul { margin: .4rem 0; padding-left: 1.4rem; }
+#guide dt { font-weight: 600; margin-top: .8rem; }
+#guide dd { margin: .1rem 0 0; }
+.about { background: var(--panel); border: 1px solid var(--line); padding: 1rem 1.2rem; }
+a.button { text-decoration: none; }
+.welcome { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .8rem 0; }
+.welcome p { flex: 1 1 14rem; margin: 0; }
+@media (max-width: 52rem) {
+  nav { gap: 0; justify-content: space-between; }
+  nav a { padding-inline: .3rem; font-size: .87rem; }
+  nav .wide { display: none; }
+  nav .cap { display: inline-block; }
+  nav .cap::first-letter { text-transform: uppercase; }
+}

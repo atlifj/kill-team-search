@@ -16,6 +16,7 @@ Höfundarréttur er hjá Games Workshop: aldrei birta reglutexta eða PDF á opn
 - `ui/` sameiginlegir hlutar: `dom`, texti reglna, mynd af spjaldi, síðuskoðari, takkar og töflur
 - `screens/` skjáirnir: `game`, `nerd`, `games` (vista, opna, ljúka, afrit), `shoot` (gluggarnir "Can I shoot?", notaðir í leiknum og Search all), `ask` ("Ask the rules", líka á báðum stöðum), `search`, `books`, `settings`
 - `app.js` ræsir og skiptir um skjá
+- "Help" (`#guide`) og fyrirvarinn (`#about`) eru fastur texti í `index.html`. Fyrirvarinn er líka í `README.md`, breyta þarf báðum saman
 
 Önnur mappa: `../KillTeam reglur` eru PDF-skjölin (utan við verkefnið, ekki í git).
 

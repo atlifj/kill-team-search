@@ -23,12 +23,13 @@
 <link rel="stylesheet" href="css/units.css">
 <link rel="stylesheet" href="css/nerd.css">
 <link rel="stylesheet" href="css/charts.css">
+<link rel="stylesheet" href="css/guide.css">
 </head>
 <body>
 <header>
   <h1 id="siteName">Kill Team Search</h1>
   <div class="game-menu"><button id="savedGames" type="button">Save or open</button><button id="endGame" type="button">End game</button></div>
-  <nav aria-label="Main"><a href="#game">Game</a><a href="#nerd">Uber nerd</a><a href="#all">Search all</a><a href="#books">My rulebooks</a><a href="#settings">Settings</a></nav>
+  <nav aria-label="Main"><a href="#game">Game</a><a href="#nerd">Uber nerd</a><a href="#all">Search all</a><a href="#books"><span class="wide">My </span><span class="cap">rulebooks</span></a><a href="#settings">Settings</a><a href="#guide">Help</a></nav>
 </header>
 <div class="stripe"></div>
 <p id="notice" role="status" hidden></p>
@@ -101,6 +102,66 @@
     <p id="keyStatus" role="status"></p>
   </form>
 </main>
+<main id="guide" hidden>
+  <h2>How to use this app</h2>
+  <p>This is a helper for playing Kill Team. Your team and your opponent's team are on the left, and you can look up the rules on the right. On a phone you switch between them at the bottom.</p>
+  <div class="row"><a class="button" href="#books">Add my rulebooks</a><a class="button" href="#about">About and disclaimer</a></div>
+  <section>
+    <h3>1. Add your rulebooks</h3>
+    <p>The app comes with names and page numbers only. The rules are read from your own PDF files.</p>
+    <ol>
+      <li>Download the PDFs you need from <a href="https://www.warhammer-community.com/en-gb/downloads/kill-team/" target="_blank" rel="noopener">the official download page</a>: the rules, and the teams you play with and against.</li>
+      <li>Open <a href="#books">My rulebooks</a> and press "Choose your PDF folder". If that does not work, as on many phones, press "Add PDF files" and choose them all at once.</li>
+      <li>Wait until the app has read them. It is only needed once in each browser.</li>
+    </ol>
+    <p class="where">The PDF files stay on your device and are never uploaded.</p>
+  </section>
+  <section>
+    <h3>2. Set up the teams</h3>
+    <ol>
+      <li>Open <a href="#game">Game</a> and choose your team, operatives, equipment and ploys. The app warns you when a choice breaks the selection rules, but it never stops you.</li>
+      <li>Do the same for your opponent, or press "Skip, show all operatives".</li>
+    </ol>
+  </section>
+  <section>
+    <h3>3. Play</h3>
+    <ul>
+      <li>Press an operative to see its card. Press the card to make it larger.</li>
+      <li>Use − and + for CP, VP and wounds. "Injured" and "Out" appear by themselves.</li>
+      <li>"Kills" counts by itself when an opponent has no wounds left.</li>
+      <li>Press an underlined word to read that rule.</li>
+      <li>"Save or open" keeps a game for later. "End game" clears both teams.</li>
+    </ul>
+  </section>
+  <section>
+    <h3>More tools</h3>
+    <dl>
+      <dt>Can I shoot?</dt><dd>Answer a few questions and see if the shot is allowed, and which rules decide it.</dd>
+      <dt>Ask the rules</dt><dd>Ask Claude, an AI, and get an answer that points to the rules. You need your own API key, which you add under <a href="#settings">Settings</a>, and you pay for each question.</dd>
+      <dt>Search all</dt><dd>Searches every rulebook at once. <button type="button" class="plain" data-help>How to search</button></dd>
+      <dt>Uber nerd</dt><dd>Write down what happens in a game, get a report and compare your games.</dd>
+    </dl>
+  </section>
+  <section>
+    <h3>Good to know</h3>
+    <ul>
+      <li>On a phone, choose "Add to Home Screen" in the browser menu to open it like any other app.</li>
+      <li>After the first visit it also works without internet, except "Ask the rules".</li>
+      <li>Games and settings are only kept in this browser. "Save or open" can save all games to a file.</li>
+    </ul>
+  </section>
+  <section id="about" class="about" tabindex="-1">
+    <h3>About and disclaimer</h3>
+    <p>I am not a programmer. I made this with a lot of help from AI (Claude), for the Warhammer community. It is free to use, change and share.</p>
+    <ul>
+      <li>This is an unofficial fan project. It is not connected to Games Workshop. Warhammer, Kill Team and the rules belong to them.</li>
+      <li>There may be mistakes. If the app and the official rules disagree, the official rules are right.</li>
+      <li>It comes as it is, with no promise of support or updates.</li>
+      <li>"Ask the rules" sends your question, and the rules that fit it, to Anthropic. You pay for it yourself, and AI can give wrong answers.</li>
+      <li>Found a mistake or have an idea? Open an issue on <a href="https://github.com/atlifj/kill-team-search" target="_blank" rel="noopener">GitHub</a>. The code is there too, under the MIT licence.</li>
+    </ul>
+  </section>
+</main>
 <dialog id="gamesDialog" class="window" aria-labelledby="gamesTitle">
   <div class="group-head"><h2 id="gamesTitle">Games</h2><button type="button" class="plain" data-close>Close</button></div>
   <form id="saveForm">
@@ -149,7 +210,7 @@
   <div class="bar"><button id="prev">Previous</button><span id="pageNumber" aria-live="polite"></span><button id="next">Next</button><button id="closeViewer">Close</button></div>
   <canvas id="page"></canvas>
 </dialog>
-<footer><p>Unofficial fan tool. Not affiliated with Games Workshop.</p></footer>
+<footer><p>Unofficial fan tool. Not affiliated with Games Workshop. <a href="#about">About and disclaimer</a></p></footer>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

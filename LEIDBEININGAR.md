@@ -108,6 +108,9 @@ Reglur um möpp eru undir "Killzones" og verkefni úr mission packs undir "Missi
 
 Skjalið uppfærist ekki sjálft. Eftir breytingar þarf að keyra `npm run share` aftur og senda nýtt. Það þarf að heita sama nafni og vera á sama stað hjá vininum.
 
+## Hjálp í appinu
+"Help" efst í appinu sýnir stuttar leiðbeiningar á ensku og fyrirvarann ("About and disclaimer"). Þeir sem hafa engar bækur sett inn sjá líka takkann "How to use this app" á fyrsta skjánum.
+
 ## Appið á netinu
 Appið er á https://atlifj.github.io/kill-team-search/ og er opið öllum.
 
